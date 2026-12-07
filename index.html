@@ -570,14 +570,14 @@ function renderMail(){
   $('#mailOut').innerHTML=o.length?o.map(x=>`<li>${esc(x.text)}<small>Para ${esc(x.to)} · ${x.signed?'assinado':'anônimo'} · ${esc(fmtAt(x.at))}</small></li>`).join(''):empty('Você ainda não mandou nenhum.');
 }
 async function loadPhotos(){
-  try{photos=await rpc('pgj_photos');photoSeen=pub.photo_count}catch(_){return}
+  try{photos=await rpc('pgj_photos',sess?{p_id:sess.id,p_pin:sess.pin}:{});photoSeen=pub.photo_count}catch(_){return}
   const pins=['#b8323a','#25377f','#e2c48f','#2f7a55','#f3e8d6'],rot=[-3,2,-1.5,3,-2.5,1.5];
-  $('#gal').innerHTML=photos.length?photos.map((p,k)=>`<button class="pol" type="button" data-k="${k}" style="transform:rotate(${rot[k%6]}deg);--pin:${pins[k%5]}" aria-label="Foto de ${esc(p.by)}"><img src="${/^data:image\/jpeg;base64,/.test(p.thumb)?p.thumb:''}" alt="${esc(p.caption||'Foto de '+p.by)}" loading="lazy"><span>${esc(p.caption||p.by)}</span></button>`).join(''):'<p class="empty" style="grid-column:1/-1">Nenhuma foto ainda. Pendure a primeira!</p>';
+  $('#gal').innerHTML=photos.length?photos.map((p,k)=>`<button class="pol" type="button" data-k="${k}" style="transform:rotate(${rot[k%6]}deg);--pin:${pins[k%5]}" aria-label="${esc(p.caption||'Foto do mural')}"><img src="${/^data:image\/jpeg;base64,/.test(p.thumb)?p.thumb:''}" alt="${esc(p.caption||'Foto do mural')}" loading="lazy"><span>${esc(p.caption||'')}</span></button>`).join(''):'<p class="empty" style="grid-column:1/-1">Nenhuma foto ainda. Pendure a primeira!</p>';
 }
 function openPhoto(p){
   lbPhoto=p;lbArm=false;const img=$('#lbImg');img.src=p.thumb;img.alt=p.caption||'Foto';
-  $('#lbCap').textContent=(p.caption?p.caption+' · ':'')+'por '+p.by+' · '+fmtAt(p.at);
-  $('#lbDel').hidden=!((sess&&p.owner===sess.id)||admData);$('#lbDel').textContent='Apagar foto';
+  $('#lbCap').textContent=(p.caption?p.caption+' · ':'')+fmtAt(p.at);
+  $('#lbDel').hidden=!(p.mine||admData);$('#lbDel').textContent='Apagar foto';
   $('#lb').hidden=false;$('#lbClose').focus();
   rpc('pgj_photo',{p_photo:p.id}).then(r=>{if(lbPhoto===p&&r&&/^data:image\/jpeg;base64,/.test(r.img))img.src=r.img}).catch(()=>{});
 }
@@ -764,7 +764,7 @@ $('#lb').addEventListener('click',e=>{if(e.target.id==='lb')closePhoto()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#lb').hidden)closePhoto()});
 $('#lbDel').addEventListener('click',()=>{const p=lbPhoto;if(!p)return;
   if(!lbArm){lbArm=true;$('#lbDel').textContent='Toque de novo para apagar';return}
-  act($('#lbDel'),async()=>{const r=sess&&p.owner===sess.id?await rpc('pgj_photo_del',{p_id:sess.id,p_pin:sess.pin,p_photo:p.id}):await rpc('pgj_admin_photo_del',{p_pass:adm,p_photo:p.id});
+  act($('#lbDel'),async()=>{const r=p.mine&&sess?await rpc('pgj_photo_del',{p_id:sess.id,p_pin:sess.pin,p_photo:p.id}):await rpc('pgj_admin_photo_del',{p_pass:adm,p_photo:p.id});
     if(r.ok){closePhoto();photoSeen=-1;refresh()}else $('#lbCap').textContent=r.err})});
 function drawLights(){const W=document.getElementById('evento').clientWidth,P=120,cols=['#f6d27a','#b8323a','#f3e8d6','#3c9a6c','#7fa4ff'],y=x=>10+24*Math.sin(Math.PI*((x%P)/P));
   let d='M0 '+y(0).toFixed(1);for(let x=4;x<=W;x+=4)d+=' L'+x+' '+y(x).toFixed(1);
