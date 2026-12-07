@@ -162,6 +162,8 @@ input:focus-visible,textarea:focus-visible,select:focus-visible,button:focus-vis
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 22px;border:0;border-radius:999px;background:var(--red);color:#fff;font-weight:800;cursor:pointer;margin-top:18px;box-shadow:0 3px 0 rgba(12,20,51,.25)}
 .btn.alt{background:var(--berry)}.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line);box-shadow:none}
 .btn:disabled{opacity:.55;cursor:default}
+.btn[hidden]{display:none}
+main a:not(.btn){color:var(--red);font-weight:800}
 .msg{font-weight:700;color:var(--holly);margin:10px 0 0;min-height:1.2em}
 :root[data-theme=dark] .msg{color:#7fd1a6}
 .msg.err{color:var(--berry)}
@@ -245,8 +247,8 @@ h3{font-size:18px;margin:22px 0 6px;font-family:Fredoka,sans-serif;font-weight:6
       <label><input type="radio" name="rsvp" value="nao"><span>Não vou</span></label>
     </div>
     <p class="hint">Quem marcar “Não vou” fica fora do sorteio.</p>
-    <label for="fBring">O que você vai levar para comer ou beber</label>
-    <input type="text" id="fBring" maxlength="80" placeholder="Ex.: refrigerante 2 L, bolo de pote">
+    <label for="fBring">O que você vai levar (bebida ou acompanhamento)</label>
+    <input type="text" id="fBring" maxlength="80" placeholder="Ex.: refrigerante 2 L, farofa, vinagrete">
     <label for="fWish">Lista de desejos</label>
     <textarea id="fWish" maxlength="600" placeholder="Uma ideia por linha. Ex.:&#10;Livro de devocional&#10;Caneca bonita&#10;Tamanho de camiseta: M"></textarea>
     <button class="btn" id="meBtn" type="submit">Salvar</button>
@@ -374,6 +376,35 @@ h3{font-size:18px;margin:22px 0 6px;font-family:Fredoka,sans-serif;font-weight:6
 .addr+p{margin:2px 0 14px;color:var(--mute)}
 @media(max-width:380px){.go{grid-template-columns:1fr}}
 </style>
+<style>
+.bbq-t{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0 6px}
+.bbq-t div{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px}
+.bbq-t small{display:block;font-size:12px;font-weight:800;color:var(--mute)}
+.bbq-t b{display:block;font-family:Fredoka,sans-serif;font-weight:600;font-size:20px;line-height:1.15;overflow-wrap:anywhere}
+.bbq-t .pix b{font-family:Nunito,sans-serif;font-size:15px;font-weight:800}
+.bbq-t .pix .btn{margin:8px 0 0;min-height:38px;padding:6px 14px;font-size:14px}
+@media(max-width:560px){.bbq-t{grid-template-columns:1fr 1fr}.bbq-t .pix{grid-column:1/-1}}
+.steps{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:8px}
+.steps li{display:flex;gap:10px;align-items:flex-start}
+.steps li i{flex:none;width:26px;height:26px;border-radius:50%;background:var(--berry);color:#fff;font-style:normal;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:14px}
+.paybox{margin-top:14px;border-radius:14px;padding:12px 14px;font-weight:800}
+.paybox.ok{background:var(--holly);color:#fff}.paybox.wait{background:var(--paper);color:#1b2347}
+</style>
+<section class="card" id="churrasco" data-tab="inicio">
+  <div class="hd"><svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="26" fill="#1b2347"/><path d="M12 22h28a14 10 0 0 1-28 0z" fill="#b8323a"/><path d="M12 22h28" stroke="#f6ecda" stroke-width="2.5"/><path d="M19 32l-4 10M33 32l4 10M26 33v9" stroke="#f6ecda" stroke-width="2.5" stroke-linecap="round"/><path d="M19 17c-2-3 2-4 0-7M26 17c-2-3 2-4 0-7M33 17c-2-3 2-4 0-7" stroke="#e2c48f" stroke-width="2" fill="none" stroke-linecap="round"/></svg><h2>Vai ser churrasco!</h2></div>
+  <ul class="steps">
+    <li><i>1</i><span>Uma pessoa compra a carne para todo mundo.</span></li>
+    <li><i>2</i><span>O valor é dividido: cada um faz o Pix da sua parte.</span></li>
+    <li><i>3</i><span>Cada um leva <b>bebida ou acompanhamento</b>. Diga o que vai levar na aba <a href="#eu">Eu</a>.</span></li>
+  </ul>
+  <div class="bbq-t">
+    <div><small>Valor por pessoa</small><b id="bbqValue">A definir</b></div>
+    <div><small>Quem compra</small><b id="bbqBuyer">A definir</b></div>
+    <div class="pix"><small>Pix para pagar</small><b id="bbqPix">A definir</b><button class="btn ghost" id="pixCopy" type="button" hidden>Copiar Pix</button></div>
+  </div>
+  <p class="paybox wait" id="payBox" hidden></p>
+</section>
+
 <section class="card" id="chegar" data-tab="inicio">
   <div class="hd"><svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="26" fill="#b8323a"/><path d="M26 11c-7 0-12 5-12 12 0 9 12 19 12 19s12-10 12-19c0-7-5-12-12-12z" fill="#f6ecda"/><circle cx="26" cy="23" r="4.5" fill="#25377f"/></svg><h2>Como chegar</h2></div>
   <p class="addr" id="evPlace2">Local a definir</p>
@@ -412,6 +443,13 @@ h3{font-size:18px;margin:22px 0 6px;font-family:Fredoka,sans-serif;font-weight:6
     <input type="text" id="aAddr" maxlength="120" placeholder="Rua, número - CEP">
     <label for="aValue">Valor do presente</label>
     <input type="text" id="aValue" maxlength="40" placeholder="até R$ 100,00">
+    <h3>Churrasco</h3>
+    <div class="grid2">
+      <div><label for="aBbqV">Valor por pessoa</label><input type="text" id="aBbqV" maxlength="40" placeholder="Ex.: R$ 60,00"></div>
+      <div><label for="aBbqB">Quem compra</label><input type="text" id="aBbqB" maxlength="60" placeholder="Nome"></div>
+    </div>
+    <label for="aBbqP">Chave Pix de quem compra</label>
+    <input type="text" id="aBbqP" maxlength="80" placeholder="Celular, e-mail ou chave aleatória">
     <button class="btn" type="submit">Salvar dados do evento</button>
     <p class="msg" id="evMsg" aria-live="polite"></p>
   </form>
@@ -432,7 +470,7 @@ h3{font-size:18px;margin:22px 0 6px;font-family:Fredoka,sans-serif;font-weight:6
   <p class="hint">O portal não mostra quem tirou quem para ninguém — nem para você. Cada pessoa vê só o próprio amigo secreto.</p>
   </div>
   <h3>Participantes</h3>
-  <p class="sub">Quem entrou no portal, o voto de cada um e o que vai levar. Se alguém esquecer a senha, troque aqui e passe a nova para a pessoa.</p>
+  <p class="sub">Quem entrou no portal, o voto de cada um, o que vai levar e se já pagou o churrasco. Se alguém esquecer a senha, troque aqui e passe a nova para a pessoa.</p>
   <div class="counts" id="admSum"></div>
   <ul class="people" id="admPeople"></ul>
   <p class="msg" id="admMsg" aria-live="polite"></p>
@@ -547,6 +585,8 @@ function renderEvent(){
   $('#evTime').textContent=e.time||'Horário a definir';
   $('#evPlace').textContent=e.place||'Local a definir';
   $('#evValue').textContent=val();
+  $('#bbqValue').textContent=e.bbq_value||'A definir';$('#bbqBuyer').textContent=e.bbq_buyer||'A definir';$('#bbqPix').textContent=e.bbq_pix||'A definir';$('#pixCopy').hidden=!e.bbq_pix;
+  const pb=$('#payBox'),mm=me&&me.me;pb.hidden=!mm;if(mm){pb.className='paybox '+(mm.paid?'ok':'wait');pb.textContent=mm.paid?'Seu pagamento do churrasco está confirmado. Valeu!':'Seu pagamento do churrasco ainda não foi confirmado. Depois de fazer o Pix, avise a organizadora.'}
   $('#evPlace2').textContent=e.place||'Local a definir';$('#evAddr').textContent=e.address||'';
   const q=encodeURIComponent(e.address||e.place||'');
   $('#wazeBtn').href=q?'https://waze.com/ul?q='+q+'&navigate=yes':'#';$('#mapsBtn').href=q?'https://www.google.com/maps/search/?api=1&query='+q:'#';
@@ -624,7 +664,7 @@ function renderInbox(){
 function renderAdmin(){
   document.body.classList.toggle('owner',!!admData);
   if(!admData)return;const e=ev();
-  if(!evFilled){evFilled=true;$('#aName').value=e.name||'';$('#aDate').value=e.date||'';$('#aTime').value=e.time||'';$('#aPlace').value=e.place||'';$('#aAddr').value=e.address||'';$('#aValue').value=e.value||''}
+  if(!evFilled){evFilled=true;$('#aName').value=e.name||'';$('#aDate').value=e.date||'';$('#aTime').value=e.time||'';$('#aPlace').value=e.place||'';$('#aAddr').value=e.address||'';$('#aBbqV').value=e.bbq_value||'';$('#aBbqB').value=e.bbq_buyer||'';$('#aBbqP').value=e.bbq_pix||'';$('#aValue').value=e.value||''}
   const r=document.querySelector(`input[name=am][value="${mode()}"]`);if(r)r.checked=true;
   $('#drawAdmin').hidden=mode()!=='sorteio';
   const n=admData.eligible||0;
@@ -634,8 +674,8 @@ function renderAdmin(){
   const ps=admData.people||[];
   const vt=p=>p.vote_join==='sim'?'Quer participar · '+(p.vote_mode==='ladrao'?'prefere amigo ladrão':'prefere sorteio'):p.vote_join==='nao'?'Não quer participar':'Ainda não votou';
   const nv=ps.filter(p=>!p.vote_join);
-  $('#admSum').innerHTML=ps.length?`<div><b>${ps.length}</b>cadastrados</div><div><b>${ps.filter(p=>p.vote_join==='sim').length}</b>querem</div><div><b>${ps.filter(p=>p.vote_join==='nao').length}</b>não querem</div><div><b>${nv.length}</b>sem voto</div>`:'';
-  $('#admPeople').innerHTML=ps.length?ps.map(p=>`<li><span class="nm">${esc(p.name)}</span><span class="pill ${p.rsvp in ST?p.rsvp:'sim'}">${ST[p.rsvp]||'Vou'}</span><span class="br">${esc(vt(p))}${p.bring?' · Leva: '+esc(p.bring):' · Ainda não disse o que leva'}</span><span class="acts"><button class="btn ghost" type="button" data-pin="${esc(p.id)}">Trocar senha</button><button class="btn ghost" type="button" data-rm="${esc(p.id)}">${armed==='rm'+p.id?'Confirmar remoção':'Remover'}</button></span></li>`).join(''):'<li style="display:block"><p class="empty">Ninguém entrou ainda.</p></li>';
+  $('#admSum').innerHTML=ps.length?`<div><b>${ps.length}</b>cadastrados</div><div><b>${ps.filter(p=>p.vote_join==='sim').length}</b>querem</div><div><b>${ps.filter(p=>p.vote_join==='nao').length}</b>não querem</div><div><b>${nv.length}</b>sem voto</div><div><b>${ps.filter(p=>p.paid).length}</b>pagaram</div>`:'';
+  $('#admPeople').innerHTML=ps.length?ps.map(p=>`<li><span class="nm">${esc(p.name)}</span><span class="pill ${p.rsvp in ST?p.rsvp:'sim'}">${ST[p.rsvp]||'Vou'}</span><span class="br">${esc(vt(p))}${p.bring?' · Leva: '+esc(p.bring):' · Ainda não disse o que leva'}</span><span class="acts"><button class="btn ${p.paid?'':'ghost'}" type="button" data-paid="${esc(p.id)}" data-v="${p.paid?'0':'1'}" style="${p.paid?'background:var(--holly)':''}">${p.paid?'Pago ✓':'Marcar como pago'}</button><button class="btn ghost" type="button" data-pin="${esc(p.id)}">Trocar senha</button><button class="btn ghost" type="button" data-rm="${esc(p.id)}">${armed==='rm'+p.id?'Confirmar remoção':'Remover'}</button></span></li>`).join(''):'<li style="display:block"><p class="empty">Ninguém entrou ainda.</p></li>';
 }
 function arm(k){armed=k;renderAdmin();setTimeout(()=>{if(armed===k){armed=false;renderAdmin()}},5000)}
 
@@ -670,7 +710,7 @@ $('#admForm').addEventListener('submit',e=>{e.preventDefault();act($('#admBtn'),
 })});
 $('#admOut').addEventListener('click',()=>{adm=null;admData=null;store.del('pgjadm',1);render()});
 $('#evForm').addEventListener('submit',e=>{e.preventDefault();act(e.submitter,async()=>{
-  const r=await rpc('pgj_admin',{p_pass:adm,p_action:'event',p_data:{name:$('#aName').value.trim(),date:$('#aDate').value,time:$('#aTime').value,place:$('#aPlace').value.trim(),address:$('#aAddr').value.trim(),value:$('#aValue').value.trim()}});
+  const r=await rpc('pgj_admin',{p_pass:adm,p_action:'event',p_data:{name:$('#aName').value.trim(),date:$('#aDate').value,time:$('#aTime').value,place:$('#aPlace').value.trim(),address:$('#aAddr').value.trim(),bbq_value:$('#aBbqV').value.trim(),bbq_buyer:$('#aBbqB').value.trim(),bbq_pix:$('#aBbqP').value.trim(),value:$('#aValue').value.trim()}});
   say('#evMsg',r.ok?'Dados salvos!':r.err,!r.ok);if(r.ok)refresh();
 })});
 document.querySelectorAll('input[name=am]').forEach(i=>i.addEventListener('change',()=>{if(!i.checked)return;act(null,async()=>{
@@ -683,6 +723,7 @@ $('#drawBtn').addEventListener('click',()=>{
 });
 $('#admPeople').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.paid){const id=b.dataset.paid,v=b.dataset.v==='1';act(b,async()=>{const r=await rpc('pgj_admin',{p_pass:adm,p_action:'paid',p_data:{id,paid:v}});if(!r.ok)say('#admMsg',r.err,true);refresh()});return}
   if(b.dataset.rm){const id=b.dataset.rm;if(armed!=='rm'+id){arm('rm'+id);return}armed=false;act(b,async()=>{const r=await rpc('pgj_admin',{p_pass:adm,p_action:'remove',p_data:{id}});say('#admMsg',r.ok?'Pessoa removida.':r.err,!r.ok);refresh()})}
   if(b.dataset.pin){const id=b.dataset.pin,pin=String(Math.floor(1000+Math.random()*9000));act(b,async()=>{const r=await rpc('pgj_admin',{p_pass:adm,p_action:'resetpin',p_data:{id,pin}});const nm=(admData.people.find(p=>p.id===id)||{}).name||'a pessoa';say('#admMsg',r.ok?`Nova senha de ${nm}: ${pin}. Passe para ela em particular.`:r.err,!r.ok)})}
 });
@@ -722,7 +763,8 @@ function drawLights(){const W=document.getElementById('evento').clientWidth,P=12
   for(let i=0,x=P/4;x<W;x+=P/4,i++){const yy=y(x);h+=`<g class="bulb"><rect x="${x-3}" y="${yy-1}" width="6" height="6" rx="1" fill="#0c1433"/><ellipse cx="${x}" cy="${yy+13}" rx="6.5" ry="9" fill="${cols[i%5]}"/><ellipse cx="${x-2}" cy="${yy+10}" rx="1.6" ry="3" fill="#fff" opacity=".6"/></g>`}
   document.getElementById('bulbs').innerHTML=h+'</svg>'}
 drawLights();const lightsRO=new ResizeObserver(drawLights);lightsRO.observe(document.getElementById('evento'));
-goTab(location.hash.slice(1),true);render();refresh();
+goTab(location.hash.slice(1),true);$('#pixCopy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(ev().bbq_pix||'');$('#pixCopy').textContent='Copiado!'}catch(_){$('#pixCopy').textContent='Segure o texto para copiar'}setTimeout(()=>{$('#pixCopy').textContent='Copiar Pix'},2500)});
+render();refresh();
 setInterval(()=>{if(!document.hidden)refresh()},20000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()});
 }
