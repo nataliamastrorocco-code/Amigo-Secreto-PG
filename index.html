@@ -387,6 +387,10 @@ h3{font-size:18px;margin:22px 0 6px;font-family:Fredoka,sans-serif;font-weight:6
 .steps{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:8px}
 .steps li{display:flex;gap:10px;align-items:flex-start}
 .steps li i{flex:none;width:26px;height:26px;border-radius:50%;background:var(--berry);color:#fff;font-style:normal;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:14px}
+.bring{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px}
+.bring li{background:var(--paper);color:#1b2347;border-radius:12px;padding:8px 12px;font-size:15px;box-shadow:0 2px 0 rgba(27,35,71,.08)}
+.bring li b{display:block;font-size:12px;color:#8f6a39}
+.bring li.none{background:none;box-shadow:none;padding:0;flex:1}
 .paybox{margin-top:14px;border-radius:14px;padding:12px 14px;font-weight:800}
 .paybox.ok{background:var(--holly);color:#fff}.paybox.wait{background:var(--paper);color:#1b2347}
 </style>
@@ -402,6 +406,9 @@ h3{font-size:18px;margin:22px 0 6px;font-family:Fredoka,sans-serif;font-weight:6
     <div><small>Quem compra</small><b id="bbqBuyer">A definir</b></div>
     <div class="pix"><small>Pix para pagar</small><b id="bbqPix">A definir</b><button class="btn ghost" id="pixCopy" type="button" hidden>Copiar Pix</button></div>
   </div>
+  <h3>Quem já vai levar o quê</h3>
+  <p class="hint" style="margin:0 0 8px">Confira antes de escolher, para não repetir.</p>
+  <ul class="bring" id="bringList"></ul>
   <p class="paybox wait" id="payBox" hidden></p>
 </section>
 
@@ -422,7 +429,7 @@ h3{font-size:18px;margin:22px 0 6px;font-family:Fredoka,sans-serif;font-weight:6
 </section>
 
 <section class="card" id="lista" data-tab="inicio">
-  <div class="hd"><svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="26" fill="#25377f"/><circle cx="18" cy="22" r="6" fill="#f6ecda"/><circle cx="34" cy="22" r="6" fill="#e2c48f"/><path d="M8 38c1-6 5-9 10-9s9 3 10 9zM24 38c1-6 5-9 10-9s9 3 10 9z" fill="#f6ecda"/><path d="M28 38c1-5 3-8 6-9 5 0 9 3 10 9z" fill="#e2c48f"/></svg><h2>Quem vai</h2></div>
+  <div class="hd"><svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="26" fill="#25377f"/><circle cx="18" cy="22" r="6" fill="#f6ecda"/><circle cx="34" cy="22" r="6" fill="#e2c48f"/><path d="M8 38c1-6 5-9 10-9s9 3 10 9zM24 38c1-6 5-9 10-9s9 3 10 9z" fill="#f6ecda"/><path d="M28 38c1-5 3-8 6-9 5 0 9 3 10 9z" fill="#e2c48f"/></svg><h2>Quem vai e o que leva</h2></div>
   <div class="counts" id="counts"></div>
   <ul class="people" id="people"></ul>
 </section>
@@ -626,6 +633,8 @@ function renderMe(){
 function renderPeople(){
   const ps=pub.people||[],c={sim:0,talvez:0,nao:0};ps.forEach(p=>c[p.rsvp in c?p.rsvp:'sim']++);
   $('#counts').innerHTML=`<div><b>${c.sim}</b>vão</div><div><b>${c.talvez}</b>talvez</div><div><b>${c.nao}</b>não vão</div>`;
+  const br=ps.filter(p=>p.bring&&p.rsvp!=='nao');
+  $('#bringList').innerHTML=br.length?br.map(p=>`<li><b>${esc(p.name)}</b>${esc(p.bring)}</li>`).join(''):'<li class="none"><p class="empty">Ninguém disse ainda. Seja a primeira pessoa a escolher na aba <a href="#eu">Eu</a>!</p></li>';
   const myName=me&&me.me?me.me.name:null;
   $('#people').innerHTML=ps.length?ps.map(p=>{const r=p.rsvp in ST?p.rsvp:'sim';return`<li><span class="nm">${esc(p.name)}${p.name===myName?' (você)':''}</span><span class="pill ${r}">${ST[r]}</span>${p.bring?`<span class="br">Leva: ${esc(p.bring)}</span>`:''}</li>`}).join(''):'<li style="display:block"><p class="empty">Ninguém entrou ainda. Mande o link no grupo!</p></li>';
 }
