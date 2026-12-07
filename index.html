@@ -237,6 +237,7 @@ h3{font-size:18px;margin:22px 0 6px;font-family:Fredoka,sans-serif;font-weight:6
     <button class="btn" id="loginBtn" type="submit">Entrar</button>
     <p class="msg" id="loginMsg" aria-live="polite"></p>
   </form>
+  <p class="paybox wait" id="voteNudge" hidden style="margin:0 0 6px">Você ainda não votou na enquete do amigo secreto. <a href="#inicio" id="nudgeLink">Votar agora</a></p>
   <form id="meForm" autocomplete="off" hidden>
     <label for="fName">Seu nome ou apelido</label>
     <input type="text" id="fName" maxlength="40">
@@ -506,7 +507,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const ST={sim:'Vou',talvez:'Talvez',nao:'Não vou'};
 const MODE={enquete:'Enquete aberta',sorteio:'Amigo secreto por sorteio',ladrao:'Amigo ladrão',sem:'Sem amigo secreto'};
 const store={get(k,s){try{return JSON.parse((s?sessionStorage:localStorage).getItem(k))}catch(_){return null}},set(k,v,s){try{(s?sessionStorage:localStorage).setItem(k,JSON.stringify(v))}catch(_){}},del(k,s){try{(s?sessionStorage:localStorage).removeItem(k)}catch(_){}}};
-let mail=null,photos=[],photoSeen=-1,lbPhoto=null,lbArm=false;
+let pendingVote=null,mail=null,photos=[],photoSeen=-1,lbPhoto=null,lbArm=false;
 let sess=store.get('pgj'),adm=store.get('pgjadm',1),pub={event:{},people:[],votes:{}},me=null,admData=null,filled=false,pollFilled=false,evFilled=false,revealed=false,armed=false,loaded=false;
 const ev=()=>pub.event||{};
 const mode=()=>ev().mode in MODE?ev().mode:'enquete';
@@ -627,6 +628,7 @@ function renderMe(){
   const m=me&&me.me;
   $('#loginForm').hidden=!!m;$('#meForm').hidden=!m;
   $('#meTitle').textContent=m?'Meu cadastro':'Entre na brincadeira';
+  $('#voteNudge').hidden=!(m&&!m.vote_join&&mode()==='enquete');
   $('#meBtn').textContent='Salvar';
   if(m&&!filled){filled=true;$('#fName').value=m.name||'';$('#fBring').value=m.bring||'';$('#fWish').value=m.wish||'';const r=document.querySelector(`input[name=rsvp][value="${m.rsvp in ST?m.rsvp:'sim'}"]`);if(r)r.checked=true}
 }
@@ -693,7 +695,9 @@ $('#loginForm').addEventListener('submit',e=>{e.preventDefault();act($('#loginBt
   const r=await rpc('pgj_join',{p_name:$('#lName').value,p_pin:$('#lPin').value});
   if(!r.ok){say('#loginMsg',r.err,true);return}
   sess={id:r.id,pin:$('#lPin').value};store.set('pgj',sess);filled=false;pollFilled=false;$('#lPin').value='';
-  say('#loginMsg','');await refresh();say('#meMsg',r.new?'Bem-vindo(a)! Complete seu cadastro.':'Que bom te ver de novo!');
+  say('#loginMsg','');let voted=false;
+  if(pendingVote){try{const v=await rpc('pgj_vote',{p_id:sess.id,p_pin:sess.pin,p_join:pendingVote.j,p_mode:pendingVote.m});voted=v.ok}catch(_){}pendingVote=null}
+  await refresh();say('#meMsg',(voted?'Seu voto na enquete foi registrado! ':'')+(r.new?'Agora complete seu cadastro.':'Que bom te ver de novo!'));
 })});
 $('#outBtn').addEventListener('click',()=>{sess=null;me=null;mail=null;store.del('pgj');filled=false;pollFilled=false;revealed=false;document.querySelectorAll('#pollForm input').forEach(i=>i.checked=false);say('#meMsg','');render()});
 $('#meForm').addEventListener('submit',e=>{e.preventDefault();act($('#meBtn'),async()=>{
@@ -702,8 +706,8 @@ $('#meForm').addEventListener('submit',e=>{e.preventDefault();act($('#meBtn'),as
 })});
 document.querySelectorAll('input[name=pj]').forEach(i=>i.addEventListener('change',()=>{$('#modeQ').hidden=i.value!=='sim'||!i.checked}));
 $('#pollForm').addEventListener('submit',e=>{e.preventDefault();
-  if(!me){goTab('eu');$('#lName').focus({preventScroll:true});return}
   const j=document.querySelector('input[name=pj]:checked')?.value,m=document.querySelector('input[name=pm]:checked')?.value;
+  if(!me){if(j&&(j==='nao'||m))pendingVote={j,m:j==='sim'?m:null};goTab('eu');say('#loginMsg',pendingVote?'Entre ou crie seu cadastro para confirmar seu voto.':'');$('#lName').focus({preventScroll:true});return}
   if(!j){say('#pollMsg','Diga se quer participar.',true);return}
   if(j==='sim'&&!m){say('#pollMsg','Escolha a modalidade.',true);return}
   act($('#pollBtn'),async()=>{const r=await rpc('pgj_vote',{p_id:sess.id,p_pin:sess.pin,p_join:j,p_mode:j==='sim'?m:null});say('#pollMsg',r.ok?'Voto registrado!':r.err,!r.ok);if(r.ok){pollFilled=true;refresh()}});
@@ -773,6 +777,7 @@ function drawLights(){const W=document.getElementById('evento').clientWidth,P=12
   document.getElementById('bulbs').innerHTML=h+'</svg>'}
 drawLights();const lightsRO=new ResizeObserver(drawLights);lightsRO.observe(document.getElementById('evento'));
 goTab(location.hash.slice(1),true);$('#pixCopy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(ev().bbq_pix||'');$('#pixCopy').textContent='Copiado!'}catch(_){$('#pixCopy').textContent='Segure o texto para copiar'}setTimeout(()=>{$('#pixCopy').textContent='Copiar Pix'},2500)});
+$('#nudgeLink').addEventListener('click',e=>{e.preventDefault();goTab('inicio');setTimeout(()=>$('#enquete').scrollIntoView({behavior:'smooth'}),50)});
 render();refresh();
 setInterval(()=>{if(!document.hidden)refresh()},20000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()});
