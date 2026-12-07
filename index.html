@@ -407,6 +407,7 @@ h3{font-size:18px;margin:22px 0 6px;font-family:Fredoka,sans-serif;font-weight:6
     <div><small>Quem compra</small><b id="bbqBuyer">A definir</b></div>
     <div class="pix"><small>Pix para pagar</small><b id="bbqPix">A definir</b><button class="btn ghost" id="pixCopy" type="button" hidden>Copiar Pix</button></div>
   </div>
+  <button class="btn alt" id="bringBtn" type="button">Dizer o que vou levar</button>
   <h3>Quem já vai levar o quê</h3>
   <p class="hint" style="margin:0 0 8px">Confira antes de escolher, para não repetir.</p>
   <ul class="bring" id="bringList"></ul>
@@ -637,6 +638,7 @@ function renderPeople(){
   $('#counts').innerHTML=`<div><b>${c.sim}</b>vão</div><div><b>${c.talvez}</b>talvez</div><div><b>${c.nao}</b>não vão</div>`;
   const br=ps.filter(p=>p.bring&&p.rsvp!=='nao');
   $('#bringList').innerHTML=br.length?br.map(p=>`<li><b>${esc(p.name)}</b>${esc(p.bring)}</li>`).join(''):'<li class="none"><p class="empty">Ninguém disse ainda. Seja a primeira pessoa a escolher na aba <a href="#eu">Eu</a>!</p></li>';
+  $('#bringBtn').textContent=me&&me.me&&me.me.bring?'Alterar o que vou levar':'Dizer o que vou levar';
   const myName=me&&me.me?me.me.name:null;
   $('#people').innerHTML=ps.length?ps.map(p=>{const r=p.rsvp in ST?p.rsvp:'sim';return`<li><span class="nm">${esc(p.name)}${p.name===myName?' (você)':''}</span><span class="pill ${r}">${ST[r]}</span>${p.bring?`<span class="br">Leva: ${esc(p.bring)}</span>`:''}</li>`}).join(''):'<li style="display:block"><p class="empty">Ninguém entrou ainda. Mande o link no grupo!</p></li>';
 }
@@ -778,6 +780,7 @@ function drawLights(){const W=document.getElementById('evento').clientWidth,P=12
 drawLights();const lightsRO=new ResizeObserver(drawLights);lightsRO.observe(document.getElementById('evento'));
 goTab(location.hash.slice(1),true);$('#pixCopy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(ev().bbq_pix||'');$('#pixCopy').textContent='Copiado!'}catch(_){$('#pixCopy').textContent='Segure o texto para copiar'}setTimeout(()=>{$('#pixCopy').textContent='Copiar Pix'},2500)});
 $('#nudgeLink').addEventListener('click',e=>{e.preventDefault();goTab('inicio');setTimeout(()=>$('#enquete').scrollIntoView({behavior:'smooth'}),50)});
+$('#bringBtn').addEventListener('click',()=>{goTab('eu');if(me){setTimeout(()=>{const f=$('#fBring');f.scrollIntoView({behavior:'smooth',block:'center'});f.focus({preventScroll:true})},60)}else{say('#loginMsg','Entre com seu nome e senha para dizer o que vai levar.');$('#lName').focus()}});
 render();refresh();
 setInterval(()=>{if(!document.hidden)refresh()},20000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()});
