@@ -362,7 +362,8 @@ h3{font-size:18px;margin:22px 0 6px;font-family:Fredoka,sans-serif;font-weight:6
   <p class="hint">O portal não mostra quem tirou quem para ninguém — nem para você. Cada pessoa vê só o próprio amigo secreto.</p>
   </div>
   <h3>Participantes</h3>
-  <p class="sub">Se alguém esquecer a senha, troque aqui e passe a nova para a pessoa.</p>
+  <p class="sub">Quem entrou no portal, o voto de cada um e o que vai levar. Se alguém esquecer a senha, troque aqui e passe a nova para a pessoa.</p>
+  <div class="counts" id="admSum"></div>
   <ul class="people" id="admPeople"></ul>
   <p class="msg" id="admMsg" aria-live="polite"></p>
   <button class="btn ghost" id="admOut" type="button">Sair da área da organizadora</button>
@@ -523,7 +524,10 @@ function renderAdmin(){
   $('#drawBtn').textContent=armed==='draw'?'Tem certeza? Toque de novo':(e.drawn?'Sortear de novo':'Sortear agora');
   $('#drawBtn').disabled=n<3;
   const ps=admData.people||[];
-  $('#admPeople').innerHTML=ps.length?ps.map(p=>`<li><span class="nm">${esc(p.name)}</span><span class="pill ${p.rsvp in ST?p.rsvp:'sim'}">${ST[p.rsvp]||'Vou'}</span><span class="acts"><button class="btn ghost" type="button" data-pin="${esc(p.id)}">Trocar senha</button><button class="btn ghost" type="button" data-rm="${esc(p.id)}">${armed==='rm'+p.id?'Confirmar remoção':'Remover'}</button></span></li>`).join(''):'<li style="display:block"><p class="empty">Ninguém entrou ainda.</p></li>';
+  const vt=p=>p.vote_join==='sim'?'Quer participar · '+(p.vote_mode==='ladrao'?'prefere amigo ladrão':'prefere sorteio'):p.vote_join==='nao'?'Não quer participar':'Ainda não votou';
+  const nv=ps.filter(p=>!p.vote_join);
+  $('#admSum').innerHTML=ps.length?`<div><b>${ps.length}</b>cadastrados</div><div><b>${ps.filter(p=>p.vote_join==='sim').length}</b>querem</div><div><b>${ps.filter(p=>p.vote_join==='nao').length}</b>não querem</div><div><b>${nv.length}</b>sem voto</div>`:'';
+  $('#admPeople').innerHTML=ps.length?ps.map(p=>`<li><span class="nm">${esc(p.name)}</span><span class="pill ${p.rsvp in ST?p.rsvp:'sim'}">${ST[p.rsvp]||'Vou'}</span><span class="br">${esc(vt(p))}${p.bring?' · Leva: '+esc(p.bring):' · Ainda não disse o que leva'}</span><span class="acts"><button class="btn ghost" type="button" data-pin="${esc(p.id)}">Trocar senha</button><button class="btn ghost" type="button" data-rm="${esc(p.id)}">${armed==='rm'+p.id?'Confirmar remoção':'Remover'}</button></span></li>`).join(''):'<li style="display:block"><p class="empty">Ninguém entrou ainda.</p></li>';
 }
 function arm(k){armed=k;renderAdmin();setTimeout(()=>{if(armed===k){armed=false;renderAdmin()}},5000)}
 
