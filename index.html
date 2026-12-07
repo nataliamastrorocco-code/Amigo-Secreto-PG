@@ -248,8 +248,8 @@ h3{font-size:18px;margin:22px 0 6px;font-family:Fredoka,sans-serif;font-weight:6
       <label><input type="radio" name="rsvp" value="nao"><span>Não vou</span></label>
     </div>
     <p class="hint">Quem marcar “Não vou” fica fora do sorteio.</p>
-    <label for="fBring">O que você vai levar (bebida ou acompanhamento)</label>
-    <input type="text" id="fBring" maxlength="80" placeholder="Ex.: refrigerante 2 L, farofa, vinagrete">
+    <label for="fBring">Mais alguma coisa que você vai levar? (opcional)</label>
+    <input type="text" id="fBring" maxlength="80" placeholder="Ex.: refrigerante 2 L, gelo, carvão">
     <label for="fWish">Lista de desejos</label>
     <textarea id="fWish" maxlength="600" placeholder="Uma ideia por linha. Ex.:&#10;Livro de devocional&#10;Caneca bonita&#10;Tamanho de camiseta: M"></textarea>
     <button class="btn" id="meBtn" type="submit">Salvar</button>
@@ -388,6 +388,16 @@ h3{font-size:18px;margin:22px 0 6px;font-family:Fredoka,sans-serif;font-weight:6
 .steps{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:8px}
 .steps li{display:flex;gap:10px;align-items:flex-start}
 .steps li i{flex:none;width:26px;height:26px;border-radius:50%;background:var(--berry);color:#fff;font-style:normal;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:14px}
+.items{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.items li{display:flex;align-items:center;gap:10px;padding:10px 10px 10px 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg)}
+.items li .lb2{flex:1;font-weight:800;font-size:16px}
+.items li .lb2 small{display:block;font-weight:700;font-size:13px;color:var(--mute)}
+.items li .btn{margin:0;min-height:40px;padding:6px 16px;font-size:14px;flex:none}
+.items li.taken{opacity:.75}
+.items li.taken .lb2{text-decoration:none}
+.items li.mine{border-color:var(--holly);background:light-dark(#e9f4ee,#16352a)}
+.items li .ok{flex:none;width:26px;height:26px;border-radius:50%;background:var(--holly);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800}
+.note{margin:12px 0 0;background:var(--paper);color:#1b2347;border-radius:12px;padding:10px 14px;font-weight:700}
 .bring{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px}
 .bring li{background:var(--paper);color:#1b2347;border-radius:12px;padding:8px 12px;font-size:15px;box-shadow:0 2px 0 rgba(27,35,71,.08)}
 .bring li b{display:block;font-size:12px;color:#8f6a39}
@@ -400,17 +410,22 @@ h3{font-size:18px;margin:22px 0 6px;font-family:Fredoka,sans-serif;font-weight:6
   <ul class="steps">
     <li><i>1</i><span>Uma pessoa compra a carne para todo mundo.</span></li>
     <li><i>2</i><span>O valor é dividido: cada um faz o Pix da sua parte.</span></li>
-    <li><i>3</i><span>Cada um leva <b>bebida ou acompanhamento</b>. Diga o que vai levar na aba <a href="#eu">Eu</a>.</span></li>
+    <li><i>3</i><span>Cada um escolhe um <b>acompanhamento</b> da lista abaixo para levar.</span></li>
   </ul>
   <div class="bbq-t">
     <div><small>Valor por pessoa</small><b id="bbqValue">A definir</b></div>
     <div><small>Quem compra</small><b id="bbqBuyer">A definir</b></div>
     <div class="pix"><small>Pix para pagar</small><b id="bbqPix">A definir</b><button class="btn ghost" id="pixCopy" type="button" hidden>Copiar Pix</button></div>
   </div>
-  <button class="btn alt" id="bringBtn" type="button">Dizer o que vou levar</button>
-  <h3>Quem já vai levar o quê</h3>
-  <p class="hint" style="margin:0 0 8px">Confira antes de escolher, para não repetir.</p>
-  <ul class="bring" id="bringList"></ul>
+  <h3>Acompanhamentos</h3>
+  <p class="hint" style="margin:0 0 10px">Toque em “Eu levo” no que você vai trazer. Quem pegar primeiro fica com o item.</p>
+  <ul class="items" id="itemList"></ul>
+  <p class="note" id="itemsNote" hidden></p>
+  <div id="otherBox" hidden>
+    <h3>Outras coisas que o pessoal vai levar</h3>
+    <ul class="bring" id="bringList"></ul>
+  </div>
+  <button class="btn ghost" id="bringBtn" type="button">Vou levar mais alguma coisa</button>
   <p class="paybox wait" id="payBox" hidden></p>
 </section>
 
@@ -459,9 +474,17 @@ h3{font-size:18px;margin:22px 0 6px;font-family:Fredoka,sans-serif;font-weight:6
     </div>
     <label for="aBbqP">Chave Pix de quem compra</label>
     <input type="text" id="aBbqP" maxlength="80" placeholder="Celular, e-mail ou chave aleatória">
+    <label for="aNote">Aviso abaixo da lista de acompanhamentos</label>
+    <input type="text" id="aNote" maxlength="160">
     <button class="btn" type="submit">Salvar dados do evento</button>
     <p class="msg" id="evMsg" aria-live="polite"></p>
   </form>
+  <h3>Lista de acompanhamentos</h3>
+  <p class="sub">Um item por linha. Itens que você tirar da lista somem (e quem tinha pegado fica livre).</p>
+  <textarea id="aItems" style="min-height:180px"></textarea>
+  <button class="btn" id="itemsSave" type="button">Salvar lista</button>
+  <p class="msg" id="itemsMsg" aria-live="polite"></p>
+  <ul class="items" id="admItems" style="margin-top:10px"></ul>
   <h3>Modalidade</h3>
   <p class="sub">Depois de ver a enquete, escolha como vai ser. Isso encerra a votação.</p>
   <div class="seg" id="modeSet">
@@ -637,10 +660,17 @@ function renderPeople(){
   const ps=pub.people||[],c={sim:0,talvez:0,nao:0};ps.forEach(p=>c[p.rsvp in c?p.rsvp:'sim']++);
   $('#counts').innerHTML=`<div><b>${c.sim}</b>vão</div><div><b>${c.talvez}</b>talvez</div><div><b>${c.nao}</b>não vão</div>`;
   const br=ps.filter(p=>p.bring&&p.rsvp!=='nao');
-  $('#bringList').innerHTML=br.length?br.map(p=>`<li><b>${esc(p.name)}</b>${esc(p.bring)}</li>`).join(''):'<li class="none"><p class="empty">Ninguém disse ainda. Seja a primeira pessoa a escolher na aba <a href="#eu">Eu</a>!</p></li>';
-  $('#bringBtn').textContent=me&&me.me&&me.me.bring?'Alterar o que vou levar':'Dizer o que vou levar';
+  $('#otherBox').hidden=!br.length;
+  $('#bringList').innerHTML=br.map(p=>`<li><b>${esc(p.name)}</b>${esc(p.bring)}</li>`).join('');
+  const myId=sess?sess.id:null,its=pub.items||[];
+  $('#itemList').innerHTML=its.length?its.map(i=>{const mine=i.taker&&i.taker===myId;
+    if(mine)return`<li class="mine"><span class="ok">✓</span><span class="lb2">${esc(i.label)}<small>Você vai levar</small></span><button class="btn ghost" type="button" data-drop="${esc(i.id)}">Desistir</button></li>`;
+    if(i.taker)return`<li class="taken"><span class="lb2">${esc(i.label)}<small>${esc(i.taker_name||'Alguém')} vai levar</small></span></li>`;
+    return`<li><span class="lb2">${esc(i.label)}<small>Ainda sem ninguém</small></span><button class="btn alt" type="button" data-take="${esc(i.id)}">Eu levo</button></li>`}).join(''):'<li class="none" style="border:0;padding:0"><p class="empty" style="flex:1">A lista ainda não foi montada.</p></li>';
+  const nt=ev().items_note||'';$('#itemsNote').hidden=!nt;$('#itemsNote').textContent=nt;
+  $('#bringBtn').textContent=me&&me.me&&me.me.bring?'Alterar o “mais alguma coisa”':'Vou levar mais alguma coisa';
   const myName=me&&me.me?me.me.name:null;
-  $('#people').innerHTML=ps.length?ps.map(p=>{const r=p.rsvp in ST?p.rsvp:'sim';return`<li><span class="nm">${esc(p.name)}${p.name===myName?' (você)':''}</span><span class="pill ${r}">${ST[r]}</span>${p.bring?`<span class="br">Leva: ${esc(p.bring)}</span>`:''}</li>`}).join(''):'<li style="display:block"><p class="empty">Ninguém entrou ainda. Mande o link no grupo!</p></li>';
+  $('#people').innerHTML=ps.length?ps.map(p=>{const r=p.rsvp in ST?p.rsvp:'sim';return`<li><span class="nm">${esc(p.name)}${p.name===myName?' (você)':''}</span><span class="pill ${r}">${ST[r]}</span>${(()=>{const l=(pub.items||[]).filter(i=>i.taker===p.id).map(i=>i.label);if(p.bring)l.push(p.bring);return l.length?`<span class="br">Leva: ${esc(l.join(', '))}</span>`:''})()}</li>`}).join(''):'<li style="display:block"><p class="empty">Ninguém entrou ainda. Mande o link no grupo!</p></li>';
 }
 function renderDraw(){
   const box=$('#drawBox'),t=me&&me.target,md=mode(),prev=box.dataset.h;box.dataset.h='';
@@ -677,9 +707,10 @@ function renderInbox(){
 function renderAdmin(){
   document.body.classList.toggle('owner',!!admData);
   if(!admData)return;const e=ev();
-  if(!evFilled){evFilled=true;$('#aName').value=e.name||'';$('#aDate').value=e.date||'';$('#aTime').value=e.time||'';$('#aPlace').value=e.place||'';$('#aAddr').value=e.address||'';$('#aBbqV').value=e.bbq_value||'';$('#aBbqB').value=e.bbq_buyer||'';$('#aBbqP').value=e.bbq_pix||'';$('#aValue').value=e.value||''}
+  if(!evFilled){$('#aItems').value=(pub.items||[]).map(i=>i.label).join('\n');evFilled=true;$('#aName').value=e.name||'';$('#aDate').value=e.date||'';$('#aTime').value=e.time||'';$('#aPlace').value=e.place||'';$('#aAddr').value=e.address||'';$('#aBbqV').value=e.bbq_value||'';$('#aBbqB').value=e.bbq_buyer||'';$('#aBbqP').value=e.bbq_pix||'';$('#aNote').value=e.items_note||'';$('#aValue').value=e.value||''}
   const r=document.querySelector(`input[name=am][value="${mode()}"]`);if(r)r.checked=true;
   $('#drawAdmin').hidden=mode()!=='sorteio';
+  $('#admItems').innerHTML=(pub.items||[]).filter(i=>i.taker).map(i=>`<li><span class="lb2">${esc(i.label)}<small>${esc(i.taker_name||'')}</small></span><button class="btn ghost" type="button" data-free="${esc(i.id)}">Liberar</button></li>`).join('');
   const n=admData.eligible||0;
   $('#drawInfo').textContent=(e.drawn?`Sorteio feito para ${e.draw_count} pessoas em ${fmtAt(e.drawn_at)}. Hoje ${n} estão aptas. Se alguém entrou depois, sorteie de novo (todo mundo recebe um nome novo). `:`${n} ${n===1?'pessoa está':'pessoas estão'} no sorteio. Precisa de pelo menos 3. `)+'Fica de fora quem votou que não quer participar ou marcou “Não vou”.';
   $('#drawBtn').textContent=armed==='draw'?'Tem certeza? Toque de novo':(e.drawn?'Sortear de novo':'Sortear agora');
@@ -725,7 +756,7 @@ $('#admForm').addEventListener('submit',e=>{e.preventDefault();act($('#admBtn'),
 })});
 $('#admOut').addEventListener('click',()=>{adm=null;admData=null;store.del('pgjadm',1);render()});
 $('#evForm').addEventListener('submit',e=>{e.preventDefault();act(e.submitter,async()=>{
-  const r=await rpc('pgj_admin',{p_pass:adm,p_action:'event',p_data:{name:$('#aName').value.trim(),date:$('#aDate').value,time:$('#aTime').value,place:$('#aPlace').value.trim(),address:$('#aAddr').value.trim(),bbq_value:$('#aBbqV').value.trim(),bbq_buyer:$('#aBbqB').value.trim(),bbq_pix:$('#aBbqP').value.trim(),value:$('#aValue').value.trim()}});
+  const r=await rpc('pgj_admin',{p_pass:adm,p_action:'event',p_data:{name:$('#aName').value.trim(),date:$('#aDate').value,time:$('#aTime').value,place:$('#aPlace').value.trim(),address:$('#aAddr').value.trim(),bbq_value:$('#aBbqV').value.trim(),bbq_buyer:$('#aBbqB').value.trim(),bbq_pix:$('#aBbqP').value.trim(),items_note:$('#aNote').value.trim(),value:$('#aValue').value.trim()}});
   say('#evMsg',r.ok?'Dados salvos!':r.err,!r.ok);if(r.ok)refresh();
 })});
 document.querySelectorAll('input[name=am]').forEach(i=>i.addEventListener('change',()=>{if(!i.checked)return;act(null,async()=>{
@@ -781,6 +812,12 @@ drawLights();const lightsRO=new ResizeObserver(drawLights);lightsRO.observe(docu
 goTab(location.hash.slice(1),true);$('#pixCopy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(ev().bbq_pix||'');$('#pixCopy').textContent='Copiado!'}catch(_){$('#pixCopy').textContent='Segure o texto para copiar'}setTimeout(()=>{$('#pixCopy').textContent='Copiar Pix'},2500)});
 $('#nudgeLink').addEventListener('click',e=>{e.preventDefault();goTab('inicio');setTimeout(()=>$('#enquete').scrollIntoView({behavior:'smooth'}),50)});
 $('#bringBtn').addEventListener('click',()=>{goTab('eu');if(me){setTimeout(()=>{const f=$('#fBring');f.scrollIntoView({behavior:'smooth',block:'center'});f.focus({preventScroll:true})},60)}else{say('#loginMsg','Entre com seu nome e senha para dizer o que vai levar.');$('#lName').focus()}});
+$('#itemList').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(!me){goTab('eu');say('#loginMsg','Entre com seu nome e senha para escolher o que vai levar.');$('#lName').focus();return}
+  const id=b.dataset.take||b.dataset.drop;act(b,async()=>{const r=await rpc('pgj_item',{p_id:sess.id,p_pin:sess.pin,p_item:id,p_take:!!b.dataset.take});if(!r.ok)state(r.err);await refresh();if(!r.ok)setTimeout(()=>state(''),4000)})});
+$('#itemsSave').addEventListener('click',()=>act($('#itemsSave'),async()=>{const items=$('#aItems').value.split('\n').map(s=>s.trim()).filter(Boolean);
+  const r=await rpc('pgj_admin',{p_pass:adm,p_action:'items',p_data:{items}});say('#itemsMsg',r.ok?'Lista salva!':r.err,!r.ok);refresh()}));
+$('#admItems').addEventListener('click',e=>{const b=e.target.closest('button[data-free]');if(!b)return;act(b,async()=>{await rpc('pgj_admin',{p_pass:adm,p_action:'item_free',p_data:{id:b.dataset.free}});refresh()})});
 render();refresh();
 setInterval(()=>{if(!document.hidden)refresh()},20000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()});
