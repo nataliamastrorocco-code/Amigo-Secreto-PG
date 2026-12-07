@@ -3,20 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Confraternização PG Jovens</title>
+<title>Confraternização PG Vila Leopoldina</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Caveat:wght@600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Caveat:wght@600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-/* VOICE: festivo, jovem, caloroso — um convite de amigos, não um sistema.
-   IDEA: papel de presente + etiqueta "De / Para" que se completa no sorteio.
-   PICTURE: etiqueta grande de papel com cordão dourado sobre papel listrado vermelho.
-   COLOUR and TYPE: vermelho embrulho, pinheiro, dourado; Baloo 2 nos títulos, Caveat na etiqueta, Nunito no texto.
+/* VOICE: caloroso e elegante — convite do PG da igreja, não um sistema.
+   IDEA: papel de presente + etiqueta "De / Para" que se completa no sorteio; recadinhos como bilhetes de papel.
+   PICTURE: etiqueta bege com cordão dourado sobre papel listrado azul-marinho, logo da igreja no topo.
+   COLOUR and TYPE: azul-marinho do logo, bege, bronze; Fraunces nos títulos, Caveat na etiqueta e bilhetes, Nunito no texto.
    LAYOUT: faixa vermelha de abertura, depois cartões numa coluna calma; empilha no celular. */
-:root{color-scheme:light dark;--bg:light-dark(#fff8f3,#140e0d);--ink:light-dark(#2a1416,#f6ece6);--mute:light-dark(#7a6360,#b9a6a0);--card:light-dark(#ffffff,#211816);--line:light-dark(#efdfd5,#3a2c28);--red:light-dark(#c8202f,#8f1622);--red2:light-dark(#b01b29,#7a121c);--pine:light-dark(#1f5a3d,#6cc797);--gold:#f2b33d}
+:root{color-scheme:light dark;--bg:light-dark(#f5eee3,#0f162d);--ink:light-dark(#1b2347,#f1e9dc);--mute:light-dark(#6c6878,#a9aec6);--card:light-dark(#fffdf9,#17203f);--line:light-dark(#e4d6c0,#2b3760);--red:light-dark(#25377f,#5a72d6);--navy:light-dark(#25377f,#1a2761);--pine:light-dark(#8f6a39,#dcc097);--gold:#dcc097;--paper:#f3e8d6}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
-h1,h2{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.05;text-wrap:balance;margin:0}
+h1,h2{font-family:Fraunces,Georgia,serif;line-height:1.05;text-wrap:balance;margin:0}
 h2{font-size:28px;margin-bottom:6px}
 .wrap{max-width:860px;margin:0 auto}
 .band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
@@ -27,7 +27,8 @@ button,input,textarea{font:inherit;font-size:16px}
 <body>
 
 <style>
-.hero{background:var(--red) repeating-linear-gradient(135deg,transparent 0 26px,rgba(255,255,255,.07) 26px 30px,transparent 30px 56px,rgba(242,179,61,.16) 56px 60px);color:#fff}
+.hero{background:var(--navy) repeating-linear-gradient(135deg,transparent 0 26px,rgba(255,255,255,.05) 26px 30px,transparent 30px 56px,rgba(220,192,151,.14) 56px 60px);color:#fff}
+.logo{display:block;width:min(230px,62vw);height:auto;margin:0 0 22px}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:center}
 .hero h1{font-size:clamp(38px,6vw,56px)}
 .hero .kick{font-weight:800;color:var(--gold);margin:0 0 6px;font-size:17px}
@@ -35,7 +36,7 @@ button,input,textarea{font:inherit;font-size:16px}
 .chips li{background:rgba(0,0,0,.2);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:7px 14px;font-weight:700;font-size:15px;white-space:nowrap}
 .chips li b{color:var(--gold);font-weight:800}
 .tag{width:100%;height:auto;overflow:visible;filter:drop-shadow(0 10px 18px rgba(0,0,0,.25))}
-.tag text{font-family:Caveat,cursive;font-weight:700;fill:#3a1d1a}
+.tag text{font-family:Caveat,cursive;font-weight:700;fill:#1b2347}
 .tag .swing{transform-origin:72px 130px;animation:swing 4s ease-in-out infinite}
 @keyframes swing{50%{transform:rotate(3deg)}}
 @media(max-width:600px){.hero .wrap{grid-template-columns:1fr}.hero .pic{order:-1;max-width:330px;margin:0 auto}}
@@ -43,8 +44,9 @@ button,input,textarea{font:inherit;font-size:16px}
 <header class="hero band" id="evento">
   <div class="wrap">
     <div>
+      <img class="logo" src="logo.png" alt="Igreja Batista Esperança">
       <p class="kick" id="kick">Fim de ano · Enquete aberta</p>
-      <h1 id="evName">Confraternização PG Jovens</h1>
+      <h1 id="evName">Confraternização PG Vila Leopoldina</h1>
       <ul class="chips">
         <li>📅&#xFE0E; <span id="evDate">Data a definir</span></li>
         <li>🕖&#xFE0E; <span id="evTime">Horário a definir</span></li>
@@ -55,19 +57,19 @@ button,input,textarea{font:inherit;font-size:16px}
     <div class="pic">
       <svg class="tag" viewBox="0 0 340 250" role="img" aria-label="Etiqueta de presente De e Para">
         <defs>
-          <linearGradient id="tg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffdf8"/><stop offset="1" stop-color="#f1e2d0"/></linearGradient>
-          <path id="st" d="M0-9 2-2 9 0 2 2 0 9-2 2-9 0-2-2Z" fill="#f2b33d"/>
+          <linearGradient id="tg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbf5ea"/><stop offset="1" stop-color="#e8d8bd"/></linearGradient>
+          <path id="st" d="M0-9 2-2 9 0 2 2 0 9-2 2-9 0-2-2Z" fill="#dcc097"/>
         </defs>
         <use href="#st" x="300" y="30"/><use href="#st" x="40" y="215" transform="scale(1)"/><use href="#st" x="318" y="226"/>
         <g class="swing"><g transform="rotate(-7 190 130)">
-          <path d="M72 130 C 40 118, 18 70, -10 34" stroke="#f2b33d" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <path d="M72 130 C 40 118, 18 70, -10 34" stroke="#dcc097" stroke-width="4" fill="none" stroke-linecap="round"/>
           <path d="M84 58H298Q312 58 312 72V188Q312 202 298 202H84L42 130Z" fill="url(#tg)"/>
           <path d="M84 58H298Q312 58 312 72V80H52Z" fill="#fff" opacity=".6"/>
-          <circle cx="72" cy="130" r="9" fill="#c8202f" stroke="#f2b33d" stroke-width="3"/>
+          <circle cx="72" cy="130" r="9" fill="#25377f" stroke="#dcc097" stroke-width="3"/>
           <text x="100" y="114" font-size="32">De: <tspan id="tagFrom">você</tspan></text>
-          <line x1="100" y1="124" x2="292" y2="124" stroke="#d6bfa9" stroke-width="2"/>
-          <text x="100" y="172" font-size="32">Para: <tspan id="tagTo" fill="#c8202f">?</tspan></text>
-          <line x1="100" y1="182" x2="292" y2="182" stroke="#d6bfa9" stroke-width="2"/>
+          <line x1="100" y1="124" x2="292" y2="124" stroke="#cdb894" stroke-width="2"/>
+          <text x="100" y="172" font-size="32">Para: <tspan id="tagTo" fill="#8f6a39">?</tspan></text>
+          <line x1="100" y1="182" x2="292" y2="182" stroke="#cdb894" stroke-width="2"/>
         </g></g>
       </svg>
     </div>
@@ -80,12 +82,12 @@ button,input,textarea{font:inherit;font-size:16px}
 .nav a{flex:none;color:var(--ink);text-decoration:none;font-weight:700;font-size:15px;padding:8px 12px;border-radius:999px}
 .nav a:hover,.nav a:focus-visible{background:var(--line)}
 .scroll{overflow-x:auto}
-#state{margin:16px auto 0;max-width:860px;padding:12px 16px;border-radius:12px;background:#fff1c9;color:#4a3300;font-weight:700}
+#state{margin:16px auto 0;max-width:860px;padding:12px 16px;border-radius:12px;background:var(--paper);color:#1b2347;font-weight:700}
 .owneronly{display:none}body.owner .owneronly{display:revert}body.owner #orgLogin{display:none}
 .people .acts{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px}.people .acts .btn{margin:4px 0 0;min-height:40px;padding:6px 14px;font-size:14px}
 </style>
 <nav class="nav"><div class="scroll">
-  <a href="#enquete">Enquete</a><a href="#cadastro">Meu cadastro</a><a href="#amigo">Meu amigo secreto</a><a href="#recados">Recados</a><a href="#lista">Quem vai</a><a href="#organizar" class="owneronly">Organizar</a>
+  <a href="#enquete">Enquete</a><a href="#cadastro">Meu cadastro</a><a href="#amigo">Meu amigo secreto</a><a href="#recados">Recados do amigo secreto</a><a href="#recadinhos">Recadinhos</a><a href="#mural">Mural de fotos</a><a href="#lista">Quem vai</a><a href="#organizar" class="owneronly">Organizar</a>
 </div></nav>
 <p id="state" hidden></p>
 
@@ -206,21 +208,77 @@ h3{font-size:18px;margin:22px 0 4px}
 </section>
 
 <section class="card" id="recados">
-  <h2>Recados para você</h2>
+  <h2>Recados do amigo secreto</h2>
   <p class="sub">Mensagens de quem te tirou. Ninguém sabe quem mandou.</p>
   <ul class="notes" id="inbox"></ul>
 </section>
 
 <style>
+select{width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);min-height:46px;font:inherit;font-size:16px}
+.chk{display:flex;align-items:center;gap:10px;font-weight:700;min-height:44px;cursor:pointer}
+.chk input{width:20px;height:20px;accent-color:var(--red)}
+.letters li{background:var(--paper);color:#1b2347;border:0;border-radius:6px;padding:18px 58px 14px 18px;position:relative;box-shadow:0 2px 0 rgba(27,35,71,.08);font-family:Caveat,cursive;font-size:24px;line-height:1.2}
+.letters li::after{content:"";position:absolute;top:10px;right:12px;width:30px;height:36px;border:2px dashed #8f6a39;border-radius:3px;opacity:.6}
+.letters li small{font-family:Nunito,sans-serif;color:#6c6878}
+.letters li b{display:block;font-family:Nunito,sans-serif;font-size:13px;color:#8f6a39;margin-bottom:4px;letter-spacing:0}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(90px,1fr));gap:8px;margin-top:14px}
+.gal button{padding:0;border:0;border-radius:10px;overflow:hidden;aspect-ratio:1;cursor:pointer;background:var(--line)}
+.gal img{width:100%;height:100%;object-fit:cover;display:block}
+.lb{position:fixed;inset:0;z-index:20;background:rgba(9,13,30,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px;gap:10px;color:#f1e9dc}
+.lb[hidden]{display:none}
+.lb img{max-width:100%;max-height:72vh;border-radius:8px;object-fit:contain}
+.lb p{margin:0;text-align:center;max-width:600px}
+.lb .row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.lb .btn{margin:0}
+.upl{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+.upl>div{flex:1 1 220px}
+.upl .btn{margin:0}
+</style>
+<section class="card" id="recadinhos">
+  <h2>Recadinhos</h2>
+  <p class="sub">Mande um recadinho para alguém do grupo. Você escolhe se assina ou se fica anônimo.</p>
+  <form id="mailForm" autocomplete="off">
+    <label for="mTo">Para</label>
+    <select id="mTo"><option value="">Escolha alguém</option></select>
+    <label for="mTxt">Mensagem</label>
+    <textarea id="mTxt" maxlength="500" placeholder="Ex.: Obrigado por cada oração este ano. Você faz o PG ser casa!"></textarea>
+    <label class="chk"><input type="checkbox" id="mSign"> Assinar com meu nome</label>
+    <button class="btn" id="mailBtn" type="submit">Enviar recadinho</button>
+    <p class="msg" id="mailMsg" aria-live="polite"></p>
+  </form>
+  <h3>Recadinhos para você</h3>
+  <ul class="notes letters" id="mailIn"></ul>
+  <h3>Recadinhos que você mandou</h3>
+  <ul class="notes" id="mailOut"></ul>
+</section>
+
+<section class="card" id="mural">
+  <h2>Mural de fotos</h2>
+  <p class="sub">Fotos do nosso ano e da confraternização. Todo mundo do grupo vê.</p>
+  <form id="photoForm" class="upl" autocomplete="off">
+    <div><label for="pCap">Legenda (opcional)</label><input type="text" id="pCap" maxlength="120" placeholder="Ex.: Retiro de agosto"></div>
+    <label class="btn alt" for="pFile" id="pBtn" tabindex="0">Escolher e enviar fotos</label>
+    <input type="file" id="pFile" accept="image/*" multiple hidden>
+  </form>
+  <p class="msg" id="photoMsg" aria-live="polite"></p>
+  <div class="gal" id="gal"></div>
+</section>
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Foto">
+  <img id="lbImg" alt="">
+  <p id="lbCap"></p>
+  <div class="row"><button class="btn ghost" id="lbDel" type="button" style="color:#f1e9dc;border-color:#56607f" hidden>Apagar foto</button><button class="btn" id="lbClose" type="button">Fechar</button></div>
+</div>
+
+<style>
 .counts{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 14px}
 .counts div{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:10px 16px}
-.counts b{font-family:"Baloo 2",sans-serif;font-size:28px;display:block;line-height:1}
+.counts b{font-family:Fraunces,serif;font-size:28px;display:block;line-height:1}
 .people{list-style:none;padding:0;margin:0}
 .people li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:12px 0;border-top:1px solid var(--line)}
 .people .nm{font-weight:800;overflow-wrap:anywhere}
 .people .br{grid-column:1/-1;color:var(--mute);font-size:15px}
 .pill{font-size:13px;font-weight:800;padding:3px 10px;border-radius:999px;white-space:nowrap;align-self:start}
-.pill.sim{background:var(--pine);color:var(--bg)}.pill.talvez{background:var(--gold);color:#3a2600}.pill.nao{background:var(--line);color:var(--mute)}
+.pill.sim{background:var(--pine);color:var(--bg)}.pill.talvez{background:var(--gold);color:#2a2112}.pill.nao{background:var(--line);color:var(--mute)}
 </style>
 <section class="card" id="lista">
   <h2>Quem vai</h2>
@@ -294,6 +352,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const ST={sim:'Vou',talvez:'Talvez',nao:'Não vou'};
 const MODE={enquete:'Enquete aberta',sorteio:'Amigo secreto por sorteio',ladrao:'Amigo ladrão',sem:'Sem amigo secreto'};
 const store={get(k,s){try{return JSON.parse((s?sessionStorage:localStorage).getItem(k))}catch(_){return null}},set(k,v,s){try{(s?sessionStorage:localStorage).setItem(k,JSON.stringify(v))}catch(_){}},del(k,s){try{(s?sessionStorage:localStorage).removeItem(k)}catch(_){}}};
+let mail=null,photos=[],photoSeen=-1,lbPhoto=null,lbArm=false;
 let sess=store.get('pgj'),adm=store.get('pgjadm',1),pub={event:{},people:[],votes:{}},me=null,admData=null,filled=false,pollFilled=false,evFilled=false,revealed=false,armed=false,loaded=false;
 const ev=()=>pub.event||{};
 const mode=()=>ev().mode in MODE?ev().mode:'enquete';
@@ -308,14 +367,41 @@ async function rpc(fn,args){const r=await fetch(API+fn,{method:'POST',headers:{a
 async function refresh(){
   try{pub=await rpc('pgj_public');loaded=true;state('')}catch(_){if(!loaded)state('Não consegui carregar agora. Confira a internet e recarregue a página.');return}
   if(sess){try{const r=await rpc('pgj_me',{p_id:sess.id,p_pin:sess.pin});if(r.ok)me=r;else{me=null;sess=null;store.del('pgj');say('#loginMsg',r.err,true)}}catch(_){}}
+  if(sess){try{const r=await rpc('pgj_mail',{p_id:sess.id,p_pin:sess.pin});mail=r.ok?r:null}catch(_){}}else mail=null;
+  if(pub.photo_count!==photoSeen)loadPhotos();
   if(adm){try{const r=await rpc('pgj_admin',{p_pass:adm,p_action:'check'});if(r.ok)admData=r;else{adm=null;admData=null;store.del('pgjadm',1)}}catch(_){}}
   render();
 }
-function render(){renderEvent();renderPoll();renderMe();renderPeople();renderDraw();renderInbox();renderAdmin()}
+function render(){renderEvent();renderPoll();renderMe();renderPeople();renderDraw();renderInbox();renderMail();renderAdmin()}
+function renderMail(){
+  const sel=$('#mTo'),cur=sel.value,ps=(pub.people||[]).filter(p=>!sess||p.id!==sess.id);
+  const opts='<option value="">Escolha alguém</option>'+ps.map(p=>`<option value="${esc(p.id)}">${esc(p.name)}</option>`).join('');
+  if(sel.dataset.h!==opts){sel.innerHTML=opts;sel.dataset.h=opts;sel.value=ps.some(p=>p.id===cur)?cur:''}
+  $('#mailBtn').textContent=me?'Enviar recadinho':'Entrar para mandar recadinho';
+  const empty=t=>`<li style="border:0;padding:0;background:none;box-shadow:none;font:inherit"><p class="empty">${t}</p></li>`;
+  if(!me){$('#mailIn').innerHTML=empty('Entre para ver seus recadinhos.');$('#mailOut').innerHTML='';return}
+  const i=mail?mail.inbox||[]:[],o=mail?mail.sent||[]:[];
+  $('#mailIn').innerHTML=i.length?i.map(x=>`<li><b>${x.from?'De: '+esc(x.from):'Anônimo'}</b>${esc(x.text)}<small>${esc(fmtAt(x.at))}</small></li>`).join(''):empty('Nenhum recadinho por enquanto.');
+  $('#mailOut').innerHTML=o.length?o.map(x=>`<li>${esc(x.text)}<small>Para ${esc(x.to)} · ${x.signed?'assinado':'anônimo'} · ${esc(fmtAt(x.at))}</small></li>`).join(''):empty('Você ainda não mandou nenhum.');
+}
+async function loadPhotos(){
+  try{photos=await rpc('pgj_photos');photoSeen=pub.photo_count}catch(_){return}
+  $('#gal').innerHTML=photos.length?photos.map((p,k)=>`<button type="button" data-k="${k}" aria-label="Foto de ${esc(p.by)}"><img src="${/^data:image\/jpeg;base64,/.test(p.thumb)?p.thumb:''}" alt="${esc(p.caption||'Foto de '+p.by)}" loading="lazy"></button>`).join(''):'<p class="empty" style="grid-column:1/-1">Nenhuma foto ainda. Seja a primeira pessoa a postar!</p>';
+}
+function openPhoto(p){
+  lbPhoto=p;lbArm=false;const img=$('#lbImg');img.src=p.thumb;img.alt=p.caption||'Foto';
+  $('#lbCap').textContent=(p.caption?p.caption+' · ':'')+'por '+p.by+' · '+fmtAt(p.at);
+  $('#lbDel').hidden=!((sess&&p.owner===sess.id)||admData);$('#lbDel').textContent='Apagar foto';
+  $('#lb').hidden=false;$('#lbClose').focus();
+  rpc('pgj_photo',{p_photo:p.id}).then(r=>{if(lbPhoto===p&&r&&/^data:image\/jpeg;base64,/.test(r.img))img.src=r.img}).catch(()=>{});
+}
+function closePhoto(){$('#lb').hidden=true;lbPhoto=null}
+function loadImg(f){return new Promise((res,rej)=>{const u=URL.createObjectURL(f),i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=u})}
+function toJpeg(img,max,q,lim){let m=max,d='';do{const k=Math.min(1,m/Math.max(img.naturalWidth,img.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(img.naturalWidth*k);c.height=Math.round(img.naturalHeight*k);c.getContext('2d').drawImage(img,0,0,c.width,c.height);d=c.toDataURL('image/jpeg',q);m*=.8}while(d.length>lim&&m>200);return d}
 
 function renderEvent(){
   const e=ev();
-  $('#evName').textContent=e.name||'Confraternização PG Jovens';
+  $('#evName').textContent=e.name||'Confraternização PG Vila Leopoldina';
   $('#evDate').textContent=fmtDate(e.date)||'Data a definir';
   $('#evTime').textContent=e.time||'Horário a definir';
   $('#evPlace').textContent=e.place||'Local a definir';
@@ -407,7 +493,7 @@ $('#loginForm').addEventListener('submit',e=>{e.preventDefault();act($('#loginBt
   sess={id:r.id,pin:$('#lPin').value};store.set('pgj',sess);filled=false;pollFilled=false;$('#lPin').value='';
   say('#loginMsg','');await refresh();say('#meMsg',r.new?'Bem-vindo(a)! Complete seu cadastro.':'Que bom te ver de novo!');
 })});
-$('#outBtn').addEventListener('click',()=>{sess=null;me=null;store.del('pgj');filled=false;pollFilled=false;revealed=false;document.querySelectorAll('#pollForm input').forEach(i=>i.checked=false);say('#meMsg','');render()});
+$('#outBtn').addEventListener('click',()=>{sess=null;me=null;mail=null;store.del('pgj');filled=false;pollFilled=false;revealed=false;document.querySelectorAll('#pollForm input').forEach(i=>i.checked=false);say('#meMsg','');render()});
 $('#meForm').addEventListener('submit',e=>{e.preventDefault();act($('#meBtn'),async()=>{
   const r=await rpc('pgj_save',{p_id:sess.id,p_pin:sess.pin,p_name:$('#fName').value,p_rsvp:document.querySelector('input[name=rsvp]:checked')?.value||'sim',p_bring:$('#fBring').value.trim(),p_wish:$('#fWish').value.trim()});
   say('#meMsg',r.ok?'Salvo!':r.err,!r.ok);if(r.ok)refresh();
@@ -447,6 +533,36 @@ $('#admPeople').addEventListener('click',e=>{
   if(b.dataset.rm){const id=b.dataset.rm;if(armed!=='rm'+id){arm('rm'+id);return}armed=false;act(b,async()=>{const r=await rpc('pgj_admin',{p_pass:adm,p_action:'remove',p_data:{id}});say('#admMsg',r.ok?'Pessoa removida.':r.err,!r.ok);refresh()})}
   if(b.dataset.pin){const id=b.dataset.pin,pin=String(Math.floor(1000+Math.random()*9000));act(b,async()=>{const r=await rpc('pgj_admin',{p_pass:adm,p_action:'resetpin',p_data:{id,pin}});const nm=(admData.people.find(p=>p.id===id)||{}).name||'a pessoa';say('#admMsg',r.ok?`Nova senha de ${nm}: ${pin}. Passe para ela em particular.`:r.err,!r.ok)})}
 });
+$('#mailForm').addEventListener('submit',e=>{e.preventDefault();
+  if(!me){$('#cadastro').scrollIntoView({behavior:'smooth'});$('#lName').focus({preventScroll:true});return}
+  const to=$('#mTo').value,txt=$('#mTxt').value.trim();
+  if(!to){say('#mailMsg','Escolha para quem vai o recadinho.',true);return}
+  if(!txt){say('#mailMsg','Escreva a mensagem.',true);return}
+  act($('#mailBtn'),async()=>{const r=await rpc('pgj_mail_send',{p_id:sess.id,p_pin:sess.pin,p_to:to,p_text:txt,p_signed:$('#mSign').checked});
+    if(r.ok){$('#mTxt').value='';say('#mailMsg','Recadinho enviado!');refresh()}else say('#mailMsg',r.err,true)});
+});
+$('#pBtn').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('#pFile').click()}});
+$('#pBtn').addEventListener('click',e=>{if(!me){e.preventDefault();say('#photoMsg','Entre com seu nome e senha para postar fotos.',true);$('#cadastro').scrollIntoView({behavior:'smooth'})}});
+$('#pFile').addEventListener('change',async e=>{
+  const fs=[...e.target.files];e.target.value='';if(!fs.length||!me)return;
+  let ok=0;
+  for(let k=0;k<fs.length;k++){
+    say('#photoMsg',`Enviando ${k+1} de ${fs.length}…`);
+    try{const img=await loadImg(fs[k]);const full=toJpeg(img,1600,.82,880000),thumb=toJpeg(img,420,.72,110000);
+      const r=await rpc('pgj_photo_add',{p_id:sess.id,p_pin:sess.pin,p_caption:$('#pCap').value,p_thumb:thumb,p_full:full});
+      if(r.ok)ok++;else{say('#photoMsg',r.err,true);break}}
+    catch(_){say('#photoMsg','Não consegui abrir uma das fotos. Tente outra.',true)}
+  }
+  if(ok){$('#pCap').value='';say('#photoMsg',ok===1?'Foto postada!':`${ok} fotos postadas!`);photoSeen=-1;refresh()}
+});
+$('#gal').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(b)openPhoto(photos[+b.dataset.k])});
+$('#lbClose').addEventListener('click',closePhoto);
+$('#lb').addEventListener('click',e=>{if(e.target.id==='lb')closePhoto()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#lb').hidden)closePhoto()});
+$('#lbDel').addEventListener('click',()=>{const p=lbPhoto;if(!p)return;
+  if(!lbArm){lbArm=true;$('#lbDel').textContent='Toque de novo para apagar';return}
+  act($('#lbDel'),async()=>{const r=sess&&p.owner===sess.id?await rpc('pgj_photo_del',{p_id:sess.id,p_pin:sess.pin,p_photo:p.id}):await rpc('pgj_admin_photo_del',{p_pass:adm,p_photo:p.id});
+    if(r.ok){closePhoto();photoSeen=-1;refresh()}else $('#lbCap').textContent=r.err})});
 render();refresh();
 setInterval(()=>{if(!document.hidden)refresh()},20000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()});
