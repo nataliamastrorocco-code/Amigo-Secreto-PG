@@ -119,7 +119,6 @@ button,input,textarea,select{font:inherit;font-size:16px}
       <div class="unit"><div class="fc" id="cdD"><b>0</b></div><span>dias</span></div>
       <div class="unit"><div class="fc" id="cdH"><b>00</b></div><span>horas</span></div>
       <div class="unit"><div class="fc" id="cdM"><b>00</b></div><span>min</span></div>
-      <div class="unit"><div class="fc" id="cdS"><b>00</b></div><span>seg</span></div>
     </div>
   </div>
   <div id="bulbs" aria-hidden="true"></div>
@@ -486,12 +485,12 @@ let cdTarget=null;
 function setFc(id,v){const el=$('#'+id),b=el.firstElementChild;if(b.textContent===v)return;el.classList.remove('go');void el.offsetWidth;el.classList.add('go');setTimeout(()=>{b.textContent=v},230)}
 function tick(){const cd=$('#countdown');if(!cdTarget){cd.hidden=true;return}
   let s=Math.floor((cdTarget-new Date())/1000);
-  if(s<=0){const sameDay=new Date().toDateString()===cdTarget.toDateString();cd.hidden=!sameDay;$('#cdTitle').textContent='A festa é hoje!';['cdD','cdH','cdM','cdS'].forEach(i=>setFc(i,i==='cdD'?'0':'00'));return}
+  if(s<=0){const sameDay=new Date().toDateString()===cdTarget.toDateString();cd.hidden=!sameDay;$('#cdTitle').textContent='A festa é hoje!';['cdD','cdH','cdM'].forEach(i=>setFc(i,i==='cdD'?'0':'00'));return}
   cd.hidden=false;$('#cdTitle').textContent='Contagem para a festa';
   const p=n=>String(n).padStart(2,'0'),dd=Math.floor(s/86400);s%=86400;
-  setFc('cdD',String(dd));setFc('cdH',p(Math.floor(s/3600)));setFc('cdM',p(Math.floor(s%3600/60)));setFc('cdS',p(s%60));
+  setFc('cdD',String(dd));setFc('cdH',p(Math.floor(s/3600)));setFc('cdM',p(Math.floor(s%3600/60)));
 }
-setInterval(tick,1000);
+setInterval(tick,5000);
 const TABS=['inicio','amigo','recadinhos','mural','eu'];let tab='inicio';
 function goTab(t,noScroll){
   t=TABS.includes(t)?t:'inicio';tab=t;
