@@ -248,8 +248,7 @@ h3{font-size:18px;margin:22px 0 6px;font-family:Fredoka,sans-serif;font-weight:6
       <label><input type="radio" name="rsvp" value="nao"><span>Não vou</span></label>
     </div>
     <p class="hint">Quem marcar “Não vou” fica fora do sorteio.</p>
-    <label for="fBring">Mais alguma coisa que você vai levar? (opcional)</label>
-    <input type="text" id="fBring" maxlength="80" placeholder="Ex.: refrigerante 2 L, gelo, carvão">
+    <input type="hidden" id="fBring">
     <label for="fWish">Lista de desejos</label>
     <textarea id="fWish" maxlength="600" placeholder="Uma ideia por linha. Ex.:&#10;Livro de devocional&#10;Caneca bonita&#10;Tamanho de camiseta: M"></textarea>
     <button class="btn" id="meBtn" type="submit">Salvar</button>
@@ -397,6 +396,10 @@ h3{font-size:18px;margin:22px 0 6px;font-family:Fredoka,sans-serif;font-weight:6
 .items li.taken .lb2{text-decoration:none}
 .items li.mine{border-color:var(--holly);background:light-dark(#e9f4ee,#16352a)}
 .items li .ok{flex:none;width:26px;height:26px;border-radius:50%;background:var(--holly);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800}
+.sug{margin-top:14px;border:1.5px dashed var(--line);border-radius:14px;padding:4px 14px 10px}
+.sugrow{display:flex;gap:8px}.sugrow input{flex:1}.sugrow .btn{margin:0;flex:none}
+.sug .chk{display:flex;align-items:center;gap:10px;font-weight:700;min-height:44px;cursor:pointer;margin:4px 0 0}
+.sug .chk input{width:20px;height:20px;accent-color:var(--red)}
 .note{margin:12px 0 0;background:var(--paper);color:#1b2347;border-radius:12px;padding:10px 14px;font-weight:700}
 .bring{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px}
 .bring li{background:var(--paper);color:#1b2347;border-radius:12px;padding:8px 12px;font-size:15px;box-shadow:0 2px 0 rgba(27,35,71,.08)}
@@ -421,11 +424,14 @@ h3{font-size:18px;margin:22px 0 6px;font-family:Fredoka,sans-serif;font-weight:6
   <p class="hint" style="margin:0 0 10px">Toque em “Eu levo” no que você vai trazer. Quem pegar primeiro fica com o item.</p>
   <ul class="items" id="itemList"></ul>
   <p class="note" id="itemsNote" hidden></p>
-  <div id="otherBox" hidden>
-    <h3>Outras coisas que o pessoal vai levar</h3>
-    <ul class="bring" id="bringList"></ul>
-  </div>
-  <button class="btn ghost" id="bringBtn" type="button">Vou levar mais alguma coisa</button>
+  <form class="sug" id="sugForm" autocomplete="off">
+    <label for="sugTxt">Tem outra sugestão?</label>
+    <div class="sugrow"><input type="text" id="sugTxt" maxlength="60" placeholder="Ex.: pão de alho, refrigerante, gelo"><button class="btn" id="sugBtn" type="submit">Adicionar</button></div>
+    <label class="chk"><input type="checkbox" id="sugTake" checked> Eu vou levar</label>
+    <p class="hint" style="margin:0">Desmarque se for só uma ideia para outra pessoa pegar.</p>
+    <p class="msg" id="sugMsg" aria-live="polite"></p>
+  </form>
+  <div id="otherBox" hidden><ul class="bring" id="bringList"></ul></div>
   <p class="paybox wait" id="payBox" hidden></p>
 </section>
 
@@ -668,7 +674,6 @@ function renderPeople(){
     if(i.taker)return`<li class="taken"><span class="lb2">${esc(i.label)}<small>${esc(i.taker_name||'Alguém')} vai levar</small></span></li>`;
     return`<li><span class="lb2">${esc(i.label)}<small>Ainda sem ninguém</small></span><button class="btn alt" type="button" data-take="${esc(i.id)}">Eu levo</button></li>`}).join(''):'<li class="none" style="border:0;padding:0"><p class="empty" style="flex:1">A lista ainda não foi montada.</p></li>';
   const nt=ev().items_note||'';$('#itemsNote').hidden=!nt;$('#itemsNote').textContent=nt;
-  $('#bringBtn').textContent=me&&me.me&&me.me.bring?'Alterar o “mais alguma coisa”':'Vou levar mais alguma coisa';
   const myName=me&&me.me?me.me.name:null;
   $('#people').innerHTML=ps.length?ps.map(p=>{const r=p.rsvp in ST?p.rsvp:'sim';return`<li><span class="nm">${esc(p.name)}${p.name===myName?' (você)':''}</span><span class="pill ${r}">${ST[r]}</span>${(()=>{const l=(pub.items||[]).filter(i=>i.taker===p.id).map(i=>i.label);if(p.bring)l.push(p.bring);return l.length?`<span class="br">Leva: ${esc(l.join(', '))}</span>`:''})()}</li>`}).join(''):'<li style="display:block"><p class="empty">Ninguém entrou ainda. Mande o link no grupo!</p></li>';
 }
@@ -811,7 +816,11 @@ function drawLights(){const W=document.getElementById('evento').clientWidth,P=12
 drawLights();const lightsRO=new ResizeObserver(drawLights);lightsRO.observe(document.getElementById('evento'));
 goTab(location.hash.slice(1),true);$('#pixCopy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(ev().bbq_pix||'');$('#pixCopy').textContent='Copiado!'}catch(_){$('#pixCopy').textContent='Segure o texto para copiar'}setTimeout(()=>{$('#pixCopy').textContent='Copiar Pix'},2500)});
 $('#nudgeLink').addEventListener('click',e=>{e.preventDefault();goTab('inicio');setTimeout(()=>$('#enquete').scrollIntoView({behavior:'smooth'}),50)});
-$('#bringBtn').addEventListener('click',()=>{goTab('eu');if(me){setTimeout(()=>{const f=$('#fBring');f.scrollIntoView({behavior:'smooth',block:'center'});f.focus({preventScroll:true})},60)}else{say('#loginMsg','Entre com seu nome e senha para dizer o que vai levar.');$('#lName').focus()}});
+$('#sugForm').addEventListener('submit',e=>{e.preventDefault();
+  if(!me){goTab('eu');say('#loginMsg','Entre com seu nome e senha para sugerir um item.');$('#lName').focus();return}
+  const t=$('#sugTxt').value.trim();if(!t){say('#sugMsg','Escreva o nome do item.',true);return}
+  act($('#sugBtn'),async()=>{const r=await rpc('pgj_item_add',{p_id:sess.id,p_pin:sess.pin,p_label:t,p_take:$('#sugTake').checked});
+    if(r.ok){$('#sugTxt').value='';say('#sugMsg',$('#sugTake').checked?'Adicionado! Está no seu nome.':'Sugestão adicionada na lista!');refresh()}else say('#sugMsg',r.err,true)})});
 $('#itemList').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
   if(!me){goTab('eu');say('#loginMsg','Entre com seu nome e senha para escolher o que vai levar.');$('#lName').focus();return}
   const id=b.dataset.take||b.dataset.drop;act(b,async()=>{const r=await rpc('pgj_item',{p_id:sess.id,p_pin:sess.pin,p_item:id,p_take:!!b.dataset.take});if(!r.ok)state(r.err);await refresh();if(!r.ok)setTimeout(()=>state(''),4000)})});
