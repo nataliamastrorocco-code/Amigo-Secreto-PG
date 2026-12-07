@@ -51,11 +51,19 @@ button,input,textarea,select{font:inherit;font-size:16px}
 .chips li::before{content:"";position:absolute;top:-5px;left:50%;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:#f6d27a;box-shadow:0 0 0 2px rgba(9,14,40,.25)}
 .chips svg{width:22px;height:22px;flex:none}
 .chips small{display:block;font-size:11px;font-weight:700;opacity:.8}
-.count{display:flex;flex-direction:column;align-items:center;width:112px;background:#fff;color:#1b2347;border-radius:14px;overflow:hidden;box-shadow:0 6px 0 rgba(9,14,40,.35);transform:rotate(2deg);font-weight:800;text-align:center;flex:none}
-.count span:first-child{display:block;width:100%;background:#b8323a;color:#fff;font-size:13px;padding:5px 0;letter-spacing:.02em}
-.count b{display:block;font-family:Fredoka,sans-serif;font-size:48px;line-height:1;margin-top:6px}
-.count #cdL{font-size:13px;padding:0 6px 10px}
+.count{margin:26px auto 0;text-align:center;max-width:420px}
 .count[hidden]{display:none}
+.count p{margin:0 0 10px;font-family:Caveat,cursive;font-size:28px;font-weight:700;color:var(--gold);line-height:1}
+.clock{display:flex;justify-content:center;gap:8px}
+.unit{display:flex;flex-direction:column;align-items:center;gap:6px}
+.fc{position:relative;width:clamp(62px,17vw,78px);height:clamp(70px,19vw,86px);perspective:300px}
+.fc b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(#fff 0 50%,#f1e7d6 50%);color:#1b2347;border-radius:12px;font-family:Fredoka,sans-serif;font-size:clamp(34px,9vw,44px);font-weight:600;box-shadow:0 5px 0 rgba(9,14,40,.4);transform-origin:50% 50%}
+.fc::after{content:"";position:absolute;left:0;right:0;top:50%;height:2px;margin-top:-1px;background:rgba(27,35,71,.18);z-index:1}
+.fc::before{content:"";position:absolute;top:-6px;left:50%;width:30px;height:10px;margin-left:-15px;border-radius:6px 6px 0 0;background:#b8323a;z-index:1}
+.fc.go b{animation:flip .5s ease-in-out}
+@keyframes flip{0%{transform:rotateX(0)}50%{transform:rotateX(-90deg)}100%{transform:rotateX(0)}}
+.unit span{font-size:12px;font-weight:800;color:#f6ecda;text-transform:none}
+.colon{font-family:Fredoka,sans-serif;font-size:32px;color:var(--gold);align-self:flex-start;margin-top:18px}
 .tree{width:100%;height:auto;max-height:380px;overflow:visible}
 .tree .orn{animation:tw 3s ease-in-out infinite}.tree .orn:nth-of-type(2n){animation-delay:1.2s}
 .tree .star{transform-origin:200px 52px;animation:pulse 3s ease-in-out infinite}
@@ -76,7 +84,7 @@ button,input,textarea,select{font:inherit;font-size:16px}
         <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 8l6-5.5L14 8M4 6.5V14h8V6.5"/><path d="M6.5 14v-4h3v4"/></svg><span><small>Onde</small><span id="evPlace">Local a definir</span></span></li>
         <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="6" width="12" height="8" rx="1"/><path d="M1.5 4h13v2h-13zM8 4v10M8 4C6 1 3.5 2 5 4M8 4c2-3 4.5-2 3 0"/></svg><span><small>Presente</small><span id="evValue">até R$ 100,00</span></span></li>
       </ul>
-      <div class="count" id="countdown" hidden><span>Faltam</span><b id="cdN">0</b><span id="cdL">dias para a festa</span></div>
+
       </div>
     </div>
     <div class="pic">
@@ -103,6 +111,15 @@ button,input,textarea,select{font:inherit;font-size:16px}
         <g transform="translate(150 336)"><rect width="56" height="38" rx="4" fill="#2f6b4f"/><rect x="22" width="10" height="38" fill="#f3e8d6"/></g>
         <use href="#sp" x="56" y="70"/><use href="#sp" x="350" y="110"/><use href="#sp" x="330" y="40" transform="scale(1)"/><use href="#sp" x="40" y="200"/>
       </svg>
+    </div>
+  </div>
+  <div class="count" id="countdown" hidden style="position:relative;z-index:1">
+    <p id="cdTitle">Contagem para a festa</p>
+    <div class="clock">
+      <div class="unit"><div class="fc" id="cdD"><b>0</b></div><span>dias</span></div>
+      <div class="unit"><div class="fc" id="cdH"><b>00</b></div><span>horas</span></div>
+      <div class="unit"><div class="fc" id="cdM"><b>00</b></div><span>min</span></div>
+      <div class="unit"><div class="fc" id="cdS"><b>00</b></div><span>seg</span></div>
     </div>
   </div>
   <div id="bulbs" aria-hidden="true"></div>
@@ -465,6 +482,16 @@ async function refresh(){
   if(adm){try{const r=await rpc('pgj_admin',{p_pass:adm,p_action:'check'});if(r.ok)admData=r;else{adm=null;admData=null;store.del('pgjadm',1)}}catch(_){}}
   render();
 }
+let cdTarget=null;
+function setFc(id,v){const el=$('#'+id),b=el.firstElementChild;if(b.textContent===v)return;el.classList.remove('go');void el.offsetWidth;el.classList.add('go');setTimeout(()=>{b.textContent=v},230)}
+function tick(){const cd=$('#countdown');if(!cdTarget){cd.hidden=true;return}
+  let s=Math.floor((cdTarget-new Date())/1000);
+  if(s<=0){const sameDay=new Date().toDateString()===cdTarget.toDateString();cd.hidden=!sameDay;$('#cdTitle').textContent='A festa é hoje!';['cdD','cdH','cdM','cdS'].forEach(i=>setFc(i,i==='cdD'?'0':'00'));return}
+  cd.hidden=false;$('#cdTitle').textContent='Contagem para a festa';
+  const p=n=>String(n).padStart(2,'0'),dd=Math.floor(s/86400);s%=86400;
+  setFc('cdD',String(dd));setFc('cdH',p(Math.floor(s/3600)));setFc('cdM',p(Math.floor(s%3600/60)));setFc('cdS',p(s%60));
+}
+setInterval(tick,1000);
 const TABS=['inicio','amigo','recadinhos','mural','eu'];let tab='inicio';
 function goTab(t,noScroll){
   t=TABS.includes(t)?t:'inicio';tab=t;
@@ -532,8 +559,7 @@ function renderEvent(){
     const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//PG Vila Leopoldina//PT','BEGIN:VEVENT','UID:pgvl-'+e.date+'@portal','DTSTAMP:'+fmt(new Date())+'Z','DTSTART;TZID=America/Sao_Paulo:'+fmt(s),'DTEND;TZID=America/Sao_Paulo:'+fmt(f),'SUMMARY:'+ic(title),'LOCATION:'+ic(loc),'DESCRIPTION:'+ic('Portal: '+url),'END:VEVENT','END:VCALENDAR'].join('\r\n');
     $('#icsBtn').href='data:text/calendar;charset=utf-8,'+encodeURIComponent(ics)}
   $('#kick').textContent='Natal 2026 · '+MODE[mode()];
-  const cd=$('#countdown');if(e.date){const[y,mo,d]=e.date.split('-').map(Number),now=new Date(),t0=new Date(now.getFullYear(),now.getMonth(),now.getDate()),n=Math.round((new Date(y,mo-1,d)-t0)/864e5);
-    cd.hidden=n<0;if(n===0){cd.firstElementChild.textContent='É';$('#cdN').textContent='🎉\uFE0E';$('#cdL').textContent='hoje!'}else{cd.firstElementChild.textContent=n===1?'Falta':'Faltam';$('#cdN').textContent=n;$('#cdL').textContent=n===1?'dia para a festa':'dias para a festa'}}else cd.hidden=true;
+  if(e.date){const[y,mo,d]=e.date.split('-').map(Number),[hh,mm]=(e.time||'00:00').split(':').map(Number);cdTarget=new Date(y,mo-1,d,hh||0,mm||0)}else cdTarget=null;tick();
   $('#admLabel').textContent=e.has_admin===false?'Crie a senha de organizadora (mínimo 6 caracteres)':'Senha de organizadora';
   $('#admBtn').textContent=e.has_admin===false?'Criar senha e entrar':'Entrar';
 }
