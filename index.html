@@ -5,52 +5,54 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Confraternização PG Vila Leopoldina</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Caveat:wght@600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Caveat:wght@600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-/* VOICE: caloroso e elegante — convite do PG da igreja, não um sistema.
-   IDEA: papel de presente + etiqueta "De / Para" que se completa no sorteio; recadinhos como bilhetes de papel.
-   PICTURE: etiqueta bege com cordão dourado sobre papel listrado azul-marinho, logo da igreja no topo.
-   COLOUR and TYPE: azul-marinho do logo, bege, bronze; Fraunces nos títulos, Caveat na etiqueta e bilhetes, Nunito no texto.
-   LAYOUT: faixa vermelha de abertura, depois cartões numa coluna calma; empilha no celular. */
-:root{color-scheme:light dark;--bg:light-dark(#f5eee3,#0f162d);--ink:light-dark(#1b2347,#f1e9dc);--mute:light-dark(#6c6878,#a9aec6);--card:light-dark(#fffdf9,#17203f);--line:light-dark(#e4d6c0,#2b3760);--red:light-dark(#25377f,#5a72d6);--navy:light-dark(#25377f,#1a2761);--pine:light-dark(#8f6a39,#dcc097);--gold:#dcc097;--paper:#f3e8d6;--holly:#2f6b4f;--berry:#b8323a}
+/* VOICE: alegre, natalino e acolhedor — festa do PG da igreja entre amigos.
+   IDEA: noite de Natal: céu azul-marinho com neve, árvore com presentes, varal de luzinhas; mural de cortiça e cartinhas de papel.
+   PICTURE: árvore de Natal ilustrada com presentes embrulhados e contagem regressiva.
+   COLOUR and TYPE: azul-marinho do logo, bege papel, dourado, toques de pinheiro e vermelho; Fredoka nos títulos, Caveat no manuscrito, Nunito no texto.
+   LAYOUT: abertura azul com árvore; cartões com selo ilustrado; empilha no celular. */
+:root{color-scheme:light dark;--bg:light-dark(#f5eee3,#0f162d);--ink:light-dark(#1b2347,#f1e9dc);--mute:light-dark(#6c6878,#a9aec6);--card:light-dark(#fffdf9,#17203f);--line:light-dark(#e4d6c0,#2b3760);--red:light-dark(#25377f,#5a72d6);--navy:light-dark(#25377f,#1a2761);--pine:light-dark(#8f6a39,#dcc097);--gold:#e2c48f;--paper:#f6ecda;--holly:#2f6b4f;--berry:#b8323a}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg) radial-gradient(circle at 12px 12px,light-dark(rgba(37,55,127,.07),rgba(220,192,151,.06)) 1.5px,transparent 2px) 0 0/34px 34px;color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
-h1,h2{font-family:Fraunces,Georgia,serif;line-height:1.05;text-wrap:balance;margin:0}
-h2{font-size:28px;margin-bottom:6px}
+h1,h2{font-family:Fredoka,Nunito,sans-serif;font-weight:600;line-height:1.05;text-wrap:balance;margin:0}
+h2{font-size:28px}
 .wrap{max-width:860px;margin:0 auto}
 .band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
-button,input,textarea{font:inherit;font-size:16px}
+button,input,textarea,select{font:inherit;font-size:16px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 
 <style>
-.hero{background:var(--navy) repeating-linear-gradient(135deg,transparent 0 26px,rgba(255,255,255,.05) 26px 30px,transparent 30px 56px,rgba(220,192,151,.14) 56px 60px);color:#fff}
-.hero{position:relative;overflow:hidden;padding-bottom:clamp(60px,7vw,84px)}
-.hero .wrap{position:relative;z-index:1}
-.snow{position:absolute;inset:0;pointer-events:none;opacity:.85;background-image:radial-gradient(2px 2px at 20px 30px,#fff 50%,transparent 51%),radial-gradient(3px 3px at 120px 80px,#f3e8d6 50%,transparent 51%),radial-gradient(2px 2px at 200px 150px,#fff 50%,transparent 51%),radial-gradient(2.5px 2.5px at 60px 190px,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 160px 20px,#fff 50%,transparent 51%),radial-gradient(3px 3px at 240px 110px,#fff 50%,transparent 51%);background-size:260px 220px;animation:snow 14s linear infinite}
-.snow.b{opacity:.5;background-size:180px 160px;animation-duration:22s;filter:blur(.6px)}
+.hero{position:relative;overflow:hidden;background:radial-gradient(ellipse at 70% 35%,#3a52b0 0,#25377f 45%,#16225a 100%);color:#fff;padding-bottom:clamp(64px,7vw,88px)}
+.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:center}
+.snow{position:absolute;inset:0;pointer-events:none;opacity:.9;background-image:radial-gradient(2px 2px at 20px 30px,#fff 50%,transparent 51%),radial-gradient(3px 3px at 120px 80px,#f3e8d6 50%,transparent 51%),radial-gradient(2px 2px at 200px 150px,#fff 50%,transparent 51%),radial-gradient(2.5px 2.5px at 60px 190px,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 160px 20px,#fff 50%,transparent 51%),radial-gradient(3px 3px at 240px 110px,#fff 50%,transparent 51%);background-size:260px 220px;animation:snow 14s linear infinite}
+.snow.b{opacity:.5;background-size:180px 160px;animation:snow2 22s linear infinite;filter:blur(.6px)}
 @keyframes snow{to{background-position:40px 220px,-30px 220px,20px 220px,-10px 220px,30px 220px,-20px 220px}}
-.snow.b{animation-name:snow2}@keyframes snow2{to{background-position:-30px 160px,20px 160px,-10px 160px,30px 160px,-20px 160px,10px 160px}}
-.lights{position:absolute;left:0;right:0;bottom:6px;width:100%;height:64px;z-index:1}
+@keyframes snow2{to{background-position:-30px 160px,20px 160px,-10px 160px,30px 160px,-20px 160px,10px 160px}}
+.lights{position:absolute;left:0;bottom:6px;z-index:1}
 .lights .bulb{animation:tw 2.4s ease-in-out infinite}
 .lights .bulb:nth-child(3n){animation-delay:.8s}.lights .bulb:nth-child(3n+1){animation-delay:1.6s}
 @keyframes tw{50%{opacity:.35}}
-.hero h1 .x{display:block;font-size:.5em;font-weight:600;color:var(--gold);font-style:italic;margin-bottom:6px}
-.logo{display:block;width:min(230px,62vw);height:auto;margin:0 0 22px}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:center}
-.hero h1{font-size:clamp(38px,6vw,56px)}
-.hero .kick{font-weight:800;color:var(--gold);margin:0 0 6px;font-size:17px}
+.logo{display:block;width:min(220px,60vw);height:auto;margin:0 0 20px}
+.hero .x{display:block;font-family:Caveat,cursive;font-size:clamp(30px,4.5vw,40px);font-weight:700;color:var(--gold);line-height:1;margin-bottom:6px}
+.hero h1{font-size:clamp(36px,5.6vw,52px)}
+.kick{font-weight:800;color:var(--gold);margin:0 0 8px;font-size:15px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0;padding:0;list-style:none}
-.chips li{background:rgba(0,0,0,.2);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:7px 14px;font-weight:700;font-size:15px;white-space:nowrap}
-.chips li b{color:var(--gold);font-weight:800}
-.tag{width:100%;height:auto;overflow:visible;filter:drop-shadow(0 10px 18px rgba(0,0,0,.25))}
-.tag text{font-family:Caveat,cursive;font-weight:700;fill:#1b2347}
-.tag .swing{transform-origin:72px 130px;animation:swing 4s ease-in-out infinite}
-@keyframes swing{50%{transform:rotate(3deg)}}
-@media(max-width:600px){.hero .wrap{grid-template-columns:1fr}.hero .pic{order:-1;max-width:330px;margin:0 auto}}
+.chips li{display:flex;align-items:center;gap:7px;background:rgba(9,14,40,.35);border:1px solid rgba(226,196,143,.35);border-radius:999px;padding:7px 14px;font-weight:700;font-size:15px;white-space:nowrap}
+.chips svg{width:16px;height:16px;flex:none}
+.chips b{color:var(--gold);font-weight:800}
+.count{display:inline-flex;align-items:baseline;gap:10px;margin-top:16px;background:var(--gold);color:#1b2347;border-radius:16px;padding:8px 18px;font-weight:800}
+.count b{font-family:Fredoka,sans-serif;font-size:34px;line-height:1}
+.count[hidden]{display:none}
+.tree{width:100%;height:auto;max-height:380px;overflow:visible}
+.tree .orn{animation:tw 3s ease-in-out infinite}.tree .orn:nth-of-type(2n){animation-delay:1.2s}
+.tree .star{transform-origin:200px 52px;animation:pulse 3s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.12)}}
+@media(max-width:600px){.hero .wrap{grid-template-columns:1fr}.hero .pic{order:-1;max-width:290px;margin:0 auto}}
 </style>
 <header class="hero band" id="evento">
   <div class="snow" aria-hidden="true"></div><div class="snow b" aria-hidden="true"></div>
@@ -60,35 +62,36 @@ button,input,textarea{font:inherit;font-size:16px}
       <p class="kick" id="kick">Natal 2026 · Enquete aberta</p>
       <h1><span class="x">Feliz Natal!</span><span id="evName">Confraternização PG Vila Leopoldina</span></h1>
       <ul class="chips">
-        <li>📅&#xFE0E; <span id="evDate">Data a definir</span></li>
-        <li>🕖&#xFE0E; <span id="evTime">Horário a definir</span></li>
-        <li>📍&#xFE0E; <span id="evPlace">Local a definir</span></li>
-        <li>Presente: <b id="evValue">até R$ 100,00</b></li>
+        <li><svg viewBox="0 0 16 16" fill="none" stroke="#e2c48f" stroke-width="1.6"><rect x="2" y="3" width="12" height="11" rx="2"/><path d="M2 7h12M5 1.5v3M11 1.5v3"/></svg><span id="evDate">Data a definir</span></li>
+        <li><svg viewBox="0 0 16 16" fill="none" stroke="#e2c48f" stroke-width="1.6"><circle cx="8" cy="8" r="6"/><path d="M8 4.5V8l2.5 1.5"/></svg><span id="evTime">Horário a definir</span></li>
+        <li><svg viewBox="0 0 16 16" fill="none" stroke="#e2c48f" stroke-width="1.6"><path d="M2 8l6-5.5L14 8M4 6.5V14h8V6.5"/><path d="M6.5 14v-4h3v4"/></svg><span id="evPlace">Local a definir</span></li>
+        <li><svg viewBox="0 0 16 16" fill="none" stroke="#e2c48f" stroke-width="1.6"><rect x="2" y="6" width="12" height="8" rx="1"/><path d="M1.5 4h13v2h-13zM8 4v10M8 4C6 1 3.5 2 5 4M8 4c2-3 4.5-2 3 0"/></svg>Presente: <b id="evValue">até R$ 100,00</b></li>
       </ul>
+      <div class="count" id="countdown" hidden><span>Faltam</span><b id="cdN">0</b><span id="cdL">dias</span></div>
     </div>
     <div class="pic">
-      <svg class="tag" viewBox="0 0 340 250" role="img" aria-label="Etiqueta de presente De e Para">
+      <svg class="tree" viewBox="0 0 400 400" role="img" aria-label="Árvore de Natal com presentes">
         <defs>
-          <linearGradient id="tg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbf5ea"/><stop offset="1" stop-color="#e8d8bd"/></linearGradient>
-          <path id="st" d="M0-9 2-2 9 0 2 2 0 9-2 2-9 0-2-2Z" fill="#dcc097"/>
+          <linearGradient id="tr" x1="0" x2="1"><stop offset="0" stop-color="#2b6a4c"/><stop offset=".55" stop-color="#2f7a55"/><stop offset="1" stop-color="#215a40"/></linearGradient>
+          <path id="sp" d="M0-6 1.5-1.5 6 0 1.5 1.5 0 6-1.5 1.5-6 0-1.5-1.5Z" fill="#e2c48f"/>
         </defs>
-        <use href="#st" x="300" y="30"/><use href="#st" x="40" y="215" transform="scale(1)"/><use href="#st" x="318" y="226"/>
-        <g class="swing"><g transform="rotate(-7 190 130)">
-          <path d="M72 130 C 40 118, 18 70, -10 34" stroke="#dcc097" stroke-width="4" fill="none" stroke-linecap="round"/>
-          <path d="M84 58H298Q312 58 312 72V188Q312 202 298 202H84L42 130Z" fill="url(#tg)"/>
-          <path d="M84 58H298Q312 58 312 72V80H52Z" fill="#fff" opacity=".6"/>
-          <circle cx="72" cy="130" r="9" fill="#25377f" stroke="#dcc097" stroke-width="3"/>
-          <g transform="translate(286 66) rotate(18)">
-            <path d="M0 0c-10-14-28-12-38-4 6 2 8 8 4 12 8-2 14 2 14 8 6-10 18-6 20-16z" fill="#2f6b4f"/>
-            <path d="M0 0c4-16 22-22 34-18-6 4-6 10-1 13-8 1-12 7-10 13-8-8-20-2-23-8z" fill="#3c815f"/>
-            <circle cx="-3" cy="4" r="6" fill="#b8323a"/><circle cx="7" cy="6" r="5.5" fill="#c9414a"/><circle cx="2" cy="-5" r="5" fill="#a52a33"/>
-            <circle cx="-5" cy="2" r="1.6" fill="#fff" opacity=".7"/>
-          </g>
-          <text x="100" y="114" font-size="32">De: <tspan id="tagFrom">você</tspan></text>
-          <line x1="100" y1="124" x2="292" y2="124" stroke="#cdb894" stroke-width="2"/>
-          <text x="100" y="172" font-size="32">Para: <tspan id="tagTo" fill="#8f6a39">?</tspan></text>
-          <line x1="100" y1="182" x2="292" y2="182" stroke="#cdb894" stroke-width="2"/>
-        </g></g>
+        <ellipse cx="200" cy="372" rx="170" ry="16" fill="#0c1433" opacity=".45"/>
+        <rect x="186" y="318" width="28" height="40" rx="3" fill="#6b4a2c"/>
+        <path d="M200 70 280 170H248L310 250H270L340 330H60L130 250H90L152 170H120Z" fill="url(#tr)"/>
+        <path d="M200 70 280 170H248L310 250H270L340 330H200Z" fill="#0c1433" opacity=".14"/>
+        <path d="M138 160Q200 190 262 158M112 242Q200 280 290 238M84 318Q200 356 320 316" stroke="#f3e8d6" stroke-width="5" fill="none" stroke-linecap="round" stroke-dasharray="2 10"/>
+        <g class="orn"><circle cx="170" cy="140" r="9" fill="#b8323a"/><circle cx="167" cy="137" r="2.5" fill="#fff" opacity=".6"/></g>
+        <g class="orn"><circle cx="236" cy="200" r="10" fill="#e2c48f"/><circle cx="233" cy="197" r="2.5" fill="#fff" opacity=".7"/></g>
+        <g class="orn"><circle cx="150" cy="215" r="9" fill="#f3e8d6"/><circle cx="147" cy="212" r="2.5" fill="#fff"/></g>
+        <g class="orn"><circle cx="262" cy="290" r="11" fill="#b8323a"/><circle cx="258" cy="286" r="3" fill="#fff" opacity=".6"/></g>
+        <g class="orn"><circle cx="128" cy="296" r="10" fill="#e2c48f"/><circle cx="125" cy="293" r="2.5" fill="#fff" opacity=".7"/></g>
+        <g class="orn"><circle cx="200" cy="262" r="9" fill="#5a72d6"/><circle cx="197" cy="259" r="2.5" fill="#fff" opacity=".6"/></g>
+        <g class="orn"><circle cx="214" cy="120" r="7" fill="#f3e8d6"/></g>
+        <path class="star" d="M200 30 209 49 230 51 214 65 219 86 200 75 181 86 186 65 170 51 191 49Z" fill="#f6d27a" stroke="#fff3cf" stroke-width="2"/>
+        <g transform="translate(70 318)"><rect width="78" height="56" rx="5" fill="#f3e8d6"/><rect x="33" width="12" height="56" fill="#25377f"/><rect y="20" width="78" height="11" fill="#25377f"/><path d="M39 0C26-18 10-10 22 0M39 0C52-18 68-10 56 0" stroke="#25377f" stroke-width="6" fill="none"/></g>
+        <g transform="translate(236 300)"><rect width="96" height="74" rx="5" fill="#b8323a"/><rect x="42" width="12" height="74" fill="#e2c48f"/><path d="M48 0C34-20 16-10 30 0M48 0C62-20 80-10 66 0" stroke="#e2c48f" stroke-width="6" fill="none"/><rect width="96" height="74" rx="5" fill="#000" opacity=".08"/></g>
+        <g transform="translate(150 336)"><rect width="56" height="38" rx="4" fill="#2f6b4f"/><rect x="22" width="10" height="38" fill="#f3e8d6"/></g>
+        <use href="#sp" x="56" y="70"/><use href="#sp" x="350" y="110"/><use href="#sp" x="330" y="40" transform="scale(1)"/><use href="#sp" x="40" y="200"/>
       </svg>
     </div>
   </div>
@@ -103,72 +106,71 @@ button,input,textarea{font:inherit;font-size:16px}
 .scroll{overflow-x:auto}
 #state{margin:16px auto 0;max-width:860px;padding:12px 16px;border-radius:12px;background:var(--paper);color:#1b2347;font-weight:700}
 .owneronly{display:none}body.owner .owneronly{display:revert}body.owner #orgLogin{display:none}
-.people .acts{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px}.people .acts .btn{margin:4px 0 0;min-height:40px;padding:6px 14px;font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(18px,3vw,28px);margin-top:22px;position:relative;box-shadow:0 6px 0 light-dark(rgba(37,55,127,.06),rgba(0,0,0,.2))}
+.hd{display:flex;align-items:center;gap:14px;margin-bottom:8px}
+.hd svg{width:52px;height:52px;flex:none}
+.sub{color:var(--mute);margin:0 0 16px}
+label{display:block;font-weight:800;margin:14px 0 6px}
+input[type=text],input[type=password],input[type=date],input[type=time],textarea,select{width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);min-height:46px}
+textarea{min-height:110px;resize:vertical}
+input:focus-visible,textarea:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible,label.btn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg label{margin:0;font-weight:700}
+.seg input,.opt input{position:absolute;opacity:0}
+.seg span{display:inline-block;padding:10px 18px;border:1.5px solid var(--line);border-radius:999px;cursor:pointer;min-height:44px}
+.seg input:checked+span{background:var(--red);border-color:var(--red);color:#fff}
+.seg input:focus-visible+span,.opt input:focus-visible+span{outline:3px solid var(--gold)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 22px;border:0;border-radius:999px;background:var(--red);color:#fff;font-weight:800;cursor:pointer;margin-top:18px;box-shadow:0 3px 0 rgba(12,20,51,.25)}
+.btn.alt{background:var(--berry)}.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line);box-shadow:none}
+.btn:disabled{opacity:.55;cursor:default}
+.msg{font-weight:700;color:var(--holly);margin:10px 0 0;min-height:1.2em}
+:root[data-theme=dark] .msg{color:#7fd1a6}
+.msg.err{color:var(--berry)}
+.hint{font-size:14px;color:var(--mute);margin:6px 0 0}
+.empty{color:var(--mute);background:var(--bg);border:1.5px dashed var(--line);border-radius:14px;padding:18px;text-align:center;margin:0}
+h3{font-size:18px;margin:22px 0 6px;font-family:Fredoka,sans-serif;font-weight:600}
 </style>
 <nav class="nav"><div class="scroll">
-  <a href="#enquete">Enquete</a><a href="#cadastro">Meu cadastro</a><a href="#amigo">Meu amigo secreto</a><a href="#recados">Recados do amigo secreto</a><a href="#recadinhos">Recadinhos</a><a href="#mural">Mural de fotos</a><a href="#lista">Quem vai</a><a href="#organizar" class="owneronly">Organizar</a>
+  <a href="#enquete">Enquete</a><a href="#cadastro">Meu cadastro</a><a href="#amigo">Meu amigo secreto</a><a href="#recadinhos">Recadinhos</a><a href="#mural">Mural de fotos</a><a href="#lista">Quem vai</a><a href="#organizar" class="owneronly">Organizar</a>
 </div></nav>
 <p id="state" hidden></p>
 
-<style>
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,28px);margin-top:20px;position:relative}
-.card>h2::before{content:"";display:inline-block;width:.62em;height:.62em;margin-right:.4em;vertical-align:.06em;background:var(--holly);clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);background:var(--gold)}
-.sub{color:var(--mute);margin:0 0 16px}
-label{display:block;font-weight:800;margin:14px 0 6px}
-input[type=text],input[type=date],input[type=time],textarea{width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);min-height:46px}
-textarea{min-height:110px;resize:vertical}
-input:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-.seg{display:flex;flex-wrap:wrap;gap:8px}
-.seg label{margin:0;font-weight:700}
-.seg input{position:absolute;opacity:0}
-.seg span{display:inline-block;padding:10px 18px;border:1.5px solid var(--line);border-radius:999px;cursor:pointer;min-height:44px}
-.seg input:checked+span{background:var(--pine);border-color:var(--pine);color:var(--bg)}
-.seg input:focus-visible+span{outline:3px solid var(--gold)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 22px;border:0;border-radius:999px;background:var(--red);color:#fff;font-weight:800;cursor:pointer;margin-top:18px}
-.btn.alt{background:var(--pine);color:var(--bg)}.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
-.btn:disabled{opacity:.55;cursor:default}
-.msg{font-weight:700;color:var(--pine);margin:10px 0 0;min-height:1.2em}
-.msg.err{color:var(--red)}
-.hint{font-size:14px;color:var(--mute);margin:6px 0 0}
-</style>
 <main class="band" style="padding-top:8px">
 <div class="wrap">
 
 <style>
-.poll{border:2px solid var(--red)}
-.q{margin-top:14px}
-.q>b{display:block;font-weight:800;margin-bottom:8px}
-.opt{display:grid;gap:8px}
+.opt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .opt label{margin:0}
-.opt input{position:absolute;opacity:0}
-.opt span{display:block;padding:12px 16px;border:1.5px solid var(--line);border-radius:14px;cursor:pointer;font-weight:700}
-.opt span small{display:block;font-weight:400;color:var(--mute);font-size:14px}
-.opt input:checked+span{border-color:var(--red);background:color-mix(in srgb,var(--red) 10%,transparent)}
-.opt input:focus-visible+span{outline:3px solid var(--gold)}
-.opt input:disabled+span{cursor:default;opacity:.7}
+.opt span{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;height:100%;padding:16px 12px;border:2px solid var(--line);border-radius:18px;cursor:pointer;font-weight:800;font-family:Fredoka,sans-serif;font-size:19px}
+.opt span svg{width:64px;height:64px}
+.opt span small{font-family:Nunito,sans-serif;font-weight:400;color:var(--mute);font-size:14px;line-height:1.35}
+.opt input:checked+span{border-color:var(--red);background:light-dark(#eef1fb,#1f2b55)}
+.opt input:disabled+span{cursor:default;opacity:.75}
+@media(max-width:420px){.opt{grid-template-columns:1fr}.opt span{flex-direction:row;text-align:left}.opt span svg{width:52px;height:52px}}
+.q{margin-top:16px}.q>b{display:block;font-weight:800;margin-bottom:8px}
 .bars{display:grid;gap:10px;margin-top:8px}
 .bar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;font-weight:700;font-size:15px}
-.bar .tr{grid-column:1/-1;height:12px;background:var(--line);border-radius:99px;overflow:hidden}
+.bar .tr{grid-column:1/-1;height:14px;background:var(--line);border-radius:99px;overflow:hidden}
 .bar .tr i{display:block;height:100%;background:var(--red);border-radius:99px;transition:width .5s}
-.bar.g .tr i{background:var(--pine)}
+.bar.g .tr i{background:var(--holly)}
 .bar span:nth-child(2){white-space:nowrap;color:var(--mute)}
-.result{background:var(--pine);color:var(--bg);border-radius:14px;padding:12px 16px;font-weight:800;margin:0 0 6px}
+.result{background:var(--holly);color:#fff;border-radius:14px;padding:12px 16px;font-weight:800;margin:0 0 6px}
 </style>
-<section class="card poll" id="enquete">
-  <h2>Enquete</h2>
+<section class="card" id="enquete">
+  <div class="hd"><svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="26" fill="#25377f"/><rect x="14" y="22" width="24" height="18" rx="3" fill="#f6ecda"/><rect x="20" y="12" width="12" height="14" rx="2" fill="#fff" transform="rotate(-8 26 19)"/><path d="M22 18l3 3 5-6" stroke="#2f6b4f" stroke-width="2.4" fill="none" transform="rotate(-8 26 19)"/><rect x="19" y="21" width="14" height="3" rx="1.5" fill="#1b2347"/></svg><h2>Enquete</h2></div>
   <p class="sub">Antes de tudo: vamos ter amigo secreto? E de que jeito?</p>
   <p class="result" id="pollDone" hidden></p>
   <form id="pollForm">
     <div class="q"><b>Você quer participar do amigo secreto?</b>
       <div class="seg">
-        <label><input type="radio" name="pj" value="sim"><span>Quero</span></label>
+        <label><input type="radio" name="pj" value="sim"><span>Quero! 🎉&#xFE0E;</span></label>
         <label><input type="radio" name="pj" value="nao"><span>Não quero</span></label>
       </div>
     </div>
     <div class="q" id="modeQ" hidden><b>Qual modalidade você prefere?</b>
       <div class="opt">
-        <label><input type="radio" name="pm" value="sorteio"><span>Sorteio<small>Amigo secreto tradicional: cada um tira um nome e presenteia essa pessoa.</small></span></label>
-        <label><input type="radio" name="pm" value="ladrao"><span>Amigo ladrão<small>Cada um leva um presente embrulhado e na hora dá para roubar o presente dos outros.</small></span></label>
+        <label><input type="radio" name="pm" value="sorteio"><span><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="10" y="26" width="44" height="30" rx="4" fill="#b8323a"/><rect x="7" y="18" width="50" height="11" rx="3" fill="#c9414a"/><rect x="28" y="18" width="8" height="38" fill="#e2c48f"/><path d="M32 18C24 6 14 10 22 18M32 18C40 6 50 10 42 18" stroke="#e2c48f" stroke-width="4" fill="none"/></svg>Sorteio<small>Cada um tira um nome e presenteia essa pessoa.</small></span></label>
+        <label><input type="radio" name="pm" value="ladrao"><span><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="18" y="30" width="34" height="24" rx="3" fill="#25377f"/><rect x="32" y="30" width="6" height="24" fill="#e2c48f"/><path d="M8 24c6-6 14-6 18 0" stroke="#1b2347" stroke-width="3" fill="none"/><rect x="4" y="20" width="26" height="10" rx="5" fill="#1b2347"/><circle cx="11" cy="25" r="2.5" fill="#f6ecda"/><circle cx="23" cy="25" r="2.5" fill="#f6ecda"/><path d="M28 40c-6 0-10 4-10 8" stroke="#e7b98f" stroke-width="7" stroke-linecap="round" fill="none"/></svg>Amigo ladrão<small>Cada um leva um presente e dá para roubar o dos outros.</small></span></label>
       </div>
     </div>
     <button class="btn" id="pollBtn" type="submit">Votar</button>
@@ -179,7 +181,7 @@ input:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible{
 </section>
 
 <section class="card" id="cadastro">
-  <h2 id="meTitle">Entre na brincadeira</h2>
+  <div class="hd"><svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="26" fill="#2f6b4f"/><circle cx="26" cy="21" r="8" fill="#f6ecda"/><path d="M12 40c2-8 8-11 14-11s12 3 14 11" fill="#f6ecda"/><path d="M16 14c4-8 16-8 20 0l-2 2H18z" fill="#b8323a"/><circle cx="38" cy="10" r="3.5" fill="#fff"/><rect x="15" y="14" width="22" height="4" rx="2" fill="#fff"/></svg><h2 id="meTitle">Entre na brincadeira</h2></div>
   <p class="sub">Coloque seu nome, diga se vai e o que gostaria de ganhar. Dá para mudar depois.</p>
   <form id="loginForm">
     <label for="lName">Seu nome ou apelido</label>
@@ -192,7 +194,7 @@ input:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible{
   </form>
   <form id="meForm" autocomplete="off" hidden>
     <label for="fName">Seu nome ou apelido</label>
-    <input type="text" id="fName" maxlength="40" placeholder="Como o grupo te chama">
+    <input type="text" id="fName" maxlength="40">
     <label>Você vai?</label>
     <div class="seg" role="radiogroup">
       <label><input type="radio" name="rsvp" value="sim" checked><span>Vou</span></label>
@@ -204,76 +206,92 @@ input:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible{
     <input type="text" id="fBring" maxlength="80" placeholder="Ex.: refrigerante 2 L, bolo de pote">
     <label for="fWish">Lista de desejos</label>
     <textarea id="fWish" maxlength="600" placeholder="Uma ideia por linha. Ex.:&#10;Livro de devocional&#10;Caneca bonita&#10;Tamanho de camiseta: M"></textarea>
-    <button class="btn" id="meBtn" type="submit">Entrar na brincadeira</button>
+    <button class="btn" id="meBtn" type="submit">Salvar</button>
     <button class="btn ghost" id="outBtn" type="button">Sair</button>
     <p class="msg" id="meMsg" aria-live="polite"></p>
   </form>
 </section>
 
 <style>
-.reveal{background:var(--red);color:#fff;border-radius:16px;padding:22px;text-align:center}
-.reveal .who{font-family:Caveat,cursive;font-size:clamp(44px,9vw,64px);line-height:1;margin:6px 0 4px;overflow-wrap:anywhere}
+.reveal{background:radial-gradient(ellipse at 50% 0,#3a52b0,#25377f 70%);color:#fff;border-radius:18px;padding:24px;text-align:center;position:relative;overflow:hidden}
+.reveal .who{font-family:Caveat,cursive;font-size:clamp(48px,10vw,68px);line-height:1;margin:6px 0 4px;overflow-wrap:anywhere;color:var(--gold)}
+.gift{display:block;width:120px;height:120px;margin:4px auto 0}
+.gift .lid{transform-origin:60px 46px;animation:wig 2.2s ease-in-out infinite}
+@keyframes wig{0%,70%,100%{transform:none}78%{transform:rotate(-6deg) translateY(-3px)}86%{transform:rotate(5deg) translateY(-3px)}}
 .wish{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:8px}
-.wish li{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
-.wish li::before{content:"🎁\FE0E";margin-right:8px;color:var(--red)}
-.empty{color:var(--mute);background:var(--bg);border:1.5px dashed var(--line);border-radius:14px;padding:18px;text-align:center;margin:0}
+.wish li{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 14px 10px 40px;position:relative}
+.wish li::before{content:"";position:absolute;left:14px;top:50%;width:14px;height:14px;margin-top:-7px;border-radius:3px;background:var(--berry);box-shadow:inset 6px 0 0 -1px transparent;background-image:linear-gradient(90deg,transparent 5px,#e2c48f 5px 9px,transparent 9px)}
 .notes{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:10px}
 .notes li{background:var(--bg);border-left:4px solid var(--gold);border-radius:10px;padding:12px 14px;white-space:pre-wrap;overflow-wrap:anywhere}
 .notes small{display:block;color:var(--mute);font-size:13px;margin-top:6px;white-space:normal}
-h3{font-size:18px;margin:22px 0 4px}
+.notes .none{border:0;padding:0;background:none}
 </style>
 <section class="card" id="amigo">
-  <h2>Meu amigo secreto</h2>
+  <div class="hd"><svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="26" fill="#b8323a"/><rect x="13" y="23" width="26" height="17" rx="2" fill="#f6ecda"/><rect x="11" y="18" width="30" height="7" rx="2" fill="#fff"/><rect x="23" y="18" width="6" height="22" fill="#25377f"/><path d="M26 18c-5-8-11-5-6 0M26 18c5-8 11-5 6 0" stroke="#25377f" stroke-width="2.6" fill="none"/></svg><h2>Meu amigo secreto</h2></div>
   <div id="drawBox"><p class="empty">Carregando…</p></div>
-</section>
-
-<section class="card" id="recados">
-  <h2>Recados do amigo secreto</h2>
-  <p class="sub">Mensagens de quem te tirou. Ninguém sabe quem mandou.</p>
+  <h3>Recados do seu amigo secreto</h3>
+  <p class="hint" style="margin-bottom:6px">Mensagens de quem te tirou. Ninguém sabe quem mandou.</p>
   <ul class="notes" id="inbox"></ul>
 </section>
 
 <style>
-select{width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);min-height:46px;font:inherit;font-size:16px}
-.chk{display:flex;align-items:center;gap:10px;font-weight:700;min-height:44px;cursor:pointer}
-.chk input{width:20px;height:20px;accent-color:var(--red)}
-.letters li{background:var(--paper);color:#1b2347;border:0;border-radius:6px;padding:18px 58px 14px 18px;position:relative;box-shadow:0 2px 0 rgba(27,35,71,.08);font-family:Caveat,cursive;font-size:24px;line-height:1.2}
-.letters li::after{content:"";position:absolute;top:10px;right:12px;width:30px;height:36px;border:2px dashed #8f6a39;border-radius:3px;opacity:.6}
-.letters li small{font-family:Nunito,sans-serif;color:#6c6878}
-.letters li b{display:block;font-family:Nunito,sans-serif;font-size:13px;color:#8f6a39;margin-bottom:4px;letter-spacing:0}
-.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(90px,1fr));gap:8px;margin-top:14px}
-.gal button{padding:0;border:0;border-radius:10px;overflow:hidden;aspect-ratio:1;cursor:pointer;background:var(--line)}
-.gal img{width:100%;height:100%;object-fit:cover;display:block}
-.lb{position:fixed;inset:0;z-index:20;background:rgba(9,13,30,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px;gap:10px;color:#f1e9dc}
-.lb[hidden]{display:none}
-.lb img{max-width:100%;max-height:72vh;border-radius:8px;object-fit:contain}
-.lb p{margin:0;text-align:center;max-width:600px}
-.lb .row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
-.lb .btn{margin:0}
-.upl{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
-.upl>div{flex:1 1 220px}
-.upl .btn{margin:0}
+.letter{background:var(--paper) repeating-linear-gradient(transparent 0 31px,rgba(37,55,127,.16) 31px 32px);background-position:0 12px;color:#1b2347;border-radius:4px 4px 10px 10px;padding:22px 22px 18px;position:relative;box-shadow:0 10px 22px rgba(12,20,51,.15),0 1px 0 rgba(12,20,51,.1)}
+.letter::before{content:"";position:absolute;left:0;right:0;top:0;height:8px;border-radius:4px 4px 0 0;background:repeating-linear-gradient(135deg,#b8323a 0 10px,#f6ecda 10px 18px,#25377f 18px 28px,#f6ecda 28px 36px)}
+.letter .stamp{position:absolute;top:18px;right:16px;width:52px;height:62px}
+.letter .salut,.letter .sign{font-family:Caveat,cursive;font-size:26px;line-height:32px;font-weight:700}
+.letter .body{font-family:Caveat,cursive;font-size:24px;line-height:32px;white-space:pre-wrap;overflow-wrap:anywhere;margin:0;padding-right:58px}
+.letter .sign{text-align:right;color:#8f6a39}
+.letter small{display:block;font-size:12px;color:#6c6878;margin-top:4px;text-align:right}
+.letters{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:18px}
+.letters li:nth-child(odd) .letter{transform:rotate(-.8deg)}.letters li:nth-child(even) .letter{transform:rotate(.7deg)}
+.compose .row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.compose .row span{font-family:Caveat,cursive;font-size:28px;font-weight:700}
+.compose select{flex:1 1 180px;width:auto;background:rgba(255,255,255,.6);color:#1b2347;border-color:rgba(37,55,127,.25)}
+.compose textarea{background:transparent;border:0;border-radius:0;padding:0 58px 0 0;min-height:160px;font-family:Caveat,cursive;font-size:24px;line-height:32px;color:#1b2347}
+.compose textarea::placeholder{color:#8a84a0}
+.compose .chk{display:flex;align-items:center;gap:10px;font-weight:700;min-height:44px;cursor:pointer;margin:6px 0 0;font-family:Nunito,sans-serif;font-size:15px}
+.compose .chk input{width:20px;height:20px;accent-color:#25377f}
+.compose .btn{margin-top:8px}
+.sentlist li{background:var(--bg);border-left:4px solid var(--gold);border-radius:10px;padding:10px 14px;white-space:pre-wrap;overflow-wrap:anywhere}
 </style>
 <section class="card" id="recadinhos">
-  <h2>Recadinhos</h2>
-  <p class="sub">Mande um recadinho para alguém do grupo. Você escolhe se assina ou se fica anônimo.</p>
-  <form id="mailForm" autocomplete="off">
-    <label for="mTo">Para</label>
-    <select id="mTo"><option value="">Escolha alguém</option></select>
-    <label for="mTxt">Mensagem</label>
-    <textarea id="mTxt" maxlength="500" placeholder="Ex.: Obrigado por cada oração este ano. Você faz o PG ser casa!"></textarea>
+  <div class="hd"><svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="26" fill="#8f6a39"/><rect x="11" y="16" width="30" height="21" rx="2" fill="#f6ecda"/><path d="M11 17l15 12 15-12" stroke="#25377f" stroke-width="2.4" fill="none"/><path d="M26 33c-3-3-6-2-6 1s6 6 6 6 6-3 6-6-3-4-6-1z" fill="#b8323a" transform="translate(9 -12) scale(.7)"/></svg><h2>Recadinhos</h2></div>
+  <p class="sub">Escreva uma cartinha para alguém do grupo. Você escolhe se assina ou se fica anônimo.</p>
+  <form id="mailForm" class="letter compose" autocomplete="off">
+    <svg class="stamp" viewBox="0 0 52 62" aria-hidden="true"><path d="M2 2h48v58H2z" fill="#fff" stroke="#e4d6c0" stroke-width="2" stroke-dasharray="3 3"/><rect x="7" y="7" width="38" height="48" fill="#25377f"/><path d="M26 14l10 14h-5l7 10h-5l6 9H13l6-9h-5l7-10h-5z" fill="#2f7a55"/><circle cx="26" cy="13" r="2.5" fill="#f6d27a"/></svg>
+    <div class="row"><span>Para:</span><select id="mTo" aria-label="Para quem"><option value="">Escolha alguém</option></select></div>
+    <textarea id="mTxt" maxlength="500" aria-label="Mensagem" placeholder="Escreva aqui sua cartinha… Ex.: Obrigada por cada oração este ano. Você faz o PG ser casa!"></textarea>
     <label class="chk"><input type="checkbox" id="mSign"> Assinar com meu nome</label>
     <button class="btn" id="mailBtn" type="submit">Enviar recadinho</button>
     <p class="msg" id="mailMsg" aria-live="polite"></p>
   </form>
-  <h3>Recadinhos para você</h3>
-  <ul class="notes letters" id="mailIn"></ul>
-  <h3>Recadinhos que você mandou</h3>
-  <ul class="notes" id="mailOut"></ul>
+  <h3>Cartinhas para você</h3>
+  <ul class="letters" id="mailIn"></ul>
+  <h3>Cartinhas que você mandou</h3>
+  <ul class="notes sentlist" id="mailOut"></ul>
 </section>
 
+<style>
+.cork{margin-top:16px;border-radius:16px;border:12px solid #7a5232;box-shadow:inset 0 0 0 2px #5e3d22,inset 0 6px 18px rgba(0,0,0,.35),0 4px 0 #5e3d22;background-color:#c1915f;background-image:radial-gradient(circle at 20% 30%,rgba(90,55,25,.35) 1px,transparent 2px),radial-gradient(circle at 70% 60%,rgba(90,55,25,.3) 1.5px,transparent 2.5px),radial-gradient(circle at 40% 80%,rgba(255,235,200,.25) 1px,transparent 2px),radial-gradient(circle at 85% 15%,rgba(90,55,25,.25) 1px,transparent 2px);background-size:23px 19px,31px 27px,17px 21px,29px 33px;padding:22px 14px 26px;min-height:260px}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(105px,1fr));gap:22px 14px}
+.pol{position:relative;padding:8px 8px 0;background:#fff;border:0;border-radius:2px;cursor:pointer;box-shadow:0 8px 14px rgba(40,20,5,.35);color:#1b2347;text-align:center;transition:transform .2s}
+.pol img{display:block;width:100%;aspect-ratio:1;object-fit:cover;background:#ddd}
+.pol span{display:block;font-family:Caveat,cursive;font-size:20px;line-height:1.1;padding:6px 2px 8px;min-height:34px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pol::before{content:"";position:absolute;top:-8px;left:50%;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff8 0 2px,transparent 3px),var(--pin,#b8323a);box-shadow:0 3px 3px rgba(0,0,0,.35);z-index:1}
+.pol:hover,.pol:focus-visible{transform:rotate(0) scale(1.04)!important}
+.cork .empty{background:#fff8ec;border:0;transform:rotate(-1deg);max-width:320px;margin:30px auto;font-family:Caveat,cursive;font-size:24px;color:#1b2347}
+.upl{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+.upl>div{flex:1 1 220px}
+.upl .btn{margin:0}
+.lb{position:fixed;inset:0;z-index:20;background:rgba(9,13,30,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px;gap:10px;color:#f1e9dc}
+.lb[hidden]{display:none}
+.lb img{max-width:100%;max-height:72vh;border-radius:6px;object-fit:contain;border:8px solid #fff}
+.lb p{margin:0;text-align:center;max-width:600px}
+.lb .row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.lb .btn{margin:0}
+</style>
 <section class="card" id="mural">
-  <h2>Mural de fotos</h2>
+  <div class="hd"><svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="26" fill="#7a5232"/><rect x="12" y="15" width="28" height="24" rx="2" fill="#fff" transform="rotate(-6 26 27)"/><rect x="15" y="18" width="22" height="15" fill="#5a72d6" transform="rotate(-6 26 27)"/><path d="M16 32l6-6 4 4 3-3 7 6" fill="#2f7a55" transform="rotate(-6 26 27)"/><circle cx="26" cy="14" r="3.5" fill="#b8323a"/></svg><h2>Mural de fotos</h2></div>
   <p class="sub">Fotos do nosso ano e da confraternização. Todo mundo do grupo vê.</p>
   <form id="photoForm" class="upl" autocomplete="off">
     <div><label for="pCap">Legenda (opcional)</label><input type="text" id="pCap" maxlength="120" placeholder="Ex.: Retiro de agosto"></div>
@@ -281,7 +299,7 @@ select{width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius
     <input type="file" id="pFile" accept="image/*" multiple hidden>
   </form>
   <p class="msg" id="photoMsg" aria-live="polite"></p>
-  <div class="gal" id="gal"></div>
+  <div class="cork"><div class="gal" id="gal"></div></div>
 </section>
 <div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Foto">
   <img id="lbImg" alt="">
@@ -292,25 +310,24 @@ select{width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius
 <style>
 .counts{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 14px}
 .counts div{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:10px 16px}
-.counts b{font-family:Fraunces,serif;font-size:28px;display:block;line-height:1}
+.counts b{font-family:Fredoka,sans-serif;font-size:30px;display:block;line-height:1}
 .people{list-style:none;padding:0;margin:0}
 .people li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:12px 0;border-top:1px solid var(--line)}
 .people .nm{font-weight:800;overflow-wrap:anywhere}
 .people .br{grid-column:1/-1;color:var(--mute);font-size:15px}
 .pill{font-size:13px;font-weight:800;padding:3px 10px;border-radius:999px;white-space:nowrap;align-self:start}
-.pill.sim{background:var(--pine);color:var(--bg)}.pill.talvez{background:var(--gold);color:#2a2112}.pill.nao{background:var(--line);color:var(--mute)}
-</style>
-<section class="card" id="lista">
-  <h2>Quem vai</h2>
-  <div class="counts" id="counts"></div>
-  <ul class="people" id="people"></ul>
-</section>
-
-<style>
+.pill.sim{background:var(--holly);color:#fff}.pill.talvez{background:var(--gold);color:#2a2112}.pill.nao{background:var(--line);color:var(--mute)}
+.people .acts{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px}.people .acts .btn{margin:4px 0 0;min-height:40px;padding:6px 14px;font-size:14px}
 .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}
 @media(max-width:600px){.grid2{grid-template-columns:1fr}}
 .admin{border:2px solid var(--gold)}
 </style>
+<section class="card" id="lista">
+  <div class="hd"><svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="26" fill="#25377f"/><circle cx="18" cy="22" r="6" fill="#f6ecda"/><circle cx="34" cy="22" r="6" fill="#e2c48f"/><path d="M8 38c1-6 5-9 10-9s9 3 10 9zM24 38c1-6 5-9 10-9s9 3 10 9z" fill="#f6ecda"/><path d="M28 38c1-5 3-8 6-9 5 0 9 3 10 9z" fill="#e2c48f"/></svg><h2>Quem vai</h2></div>
+  <div class="counts" id="counts"></div>
+  <ul class="people" id="people"></ul>
+</section>
+
 <section class="card admin owneronly" id="organizar">
   <h2>Organizar</h2>
   <p class="sub">Só você, a organizadora, vê esta parte.</p>
@@ -322,10 +339,10 @@ select{width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius
       <div><label for="aTime">Horário</label><input type="time" id="aTime"></div>
     </div>
     <label for="aPlace">Local</label>
-    <input type="text" id="aPlace" maxlength="80" placeholder="Ex.: casa da Ju">
+    <input type="text" id="aPlace" maxlength="80">
     <label for="aValue">Valor do presente</label>
     <input type="text" id="aValue" maxlength="40" placeholder="até R$ 100,00">
-    <button class="btn alt" type="submit">Salvar dados do evento</button>
+    <button class="btn" type="submit">Salvar dados do evento</button>
     <p class="msg" id="evMsg" aria-live="polite"></p>
   </form>
   <h3>Modalidade</h3>
@@ -340,7 +357,7 @@ select{width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius
   <div id="drawAdmin">
   <h3>Sorteio</h3>
   <p id="drawInfo" class="sub"></p>
-  <button class="btn" id="drawBtn" type="button">Sortear agora</button>
+  <button class="btn alt" id="drawBtn" type="button">Sortear agora</button>
   <p class="msg" id="drawMsg" aria-live="polite"></p>
   <p class="hint">O portal não mostra quem tirou quem para ninguém — nem para você. Cada pessoa vê só o próprio amigo secreto.</p>
   </div>
@@ -351,19 +368,20 @@ select{width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius
   <button class="btn ghost" id="admOut" type="button">Sair da área da organizadora</button>
 </section>
 
-<p class="hint" style="margin:28px 0 0;text-align:center">Seus dados servem só para organizar a brincadeira. Nome, presença e o que vai levar aparecem para o grupo; a lista de desejos aparece para quem te tirar. Quem tirou quem e os recados ficam só com quem recebe.</p>
+<p class="hint" style="margin:28px 0 0;text-align:center">Seus dados servem só para organizar a brincadeira. Nome, presença e o que vai levar aparecem para o grupo; a lista de desejos aparece para quem te tirar. Quem tirou quem e os recadinhos anônimos ficam só com quem recebe.</p>
 <details class="card" id="orgLogin" style="margin-top:20px">
   <summary style="cursor:pointer;font-weight:800;min-height:44px;display:flex;align-items:center">Sou a organizadora</summary>
   <form id="admForm">
     <label for="admPass" id="admLabel">Senha de organizadora</label>
     <input type="password" id="admPass" autocomplete="off">
-    <button class="btn alt" id="admBtn" type="submit">Entrar</button>
+    <button class="btn" id="admBtn" type="submit">Entrar</button>
     <p class="msg" id="admLoginMsg" aria-live="polite"></p>
   </form>
 </details>
 </div>
 </main>
-
+<svg viewBox="0 0 1200 90" preserveAspectRatio="none" style="display:block;width:100%;height:70px;margin-top:20px" aria-hidden="true"><path d="M0 60Q150 20 300 50T600 45T900 50T1200 40V90H0Z" fill="#25377f"/><path d="M0 75Q200 50 400 70T800 65T1200 70V90H0Z" fill="#16225a"/></svg>
+<div style="background:#16225a;color:#e2c48f;text-align:center;padding:4px 16px 26px;font-family:Caveat,cursive;font-size:26px">Feliz Natal, PG Vila Leopoldina!</div>
 <script>
 {
 const API='https://bcruitgjqflcepbpseia.supabase.co/rest/v1/rpc/',KEY='sb_publishable_1oxPq0IAnYrt7-FxtwKOOw_GqaAd2NI';
@@ -398,15 +416,18 @@ function renderMail(){
   const opts='<option value="">Escolha alguém</option>'+ps.map(p=>`<option value="${esc(p.id)}">${esc(p.name)}</option>`).join('');
   if(sel.dataset.h!==opts){sel.innerHTML=opts;sel.dataset.h=opts;sel.value=ps.some(p=>p.id===cur)?cur:''}
   $('#mailBtn').textContent=me?'Enviar recadinho':'Entrar para mandar recadinho';
-  const empty=t=>`<li style="border:0;padding:0;background:none;box-shadow:none;font:inherit"><p class="empty">${t}</p></li>`;
+  const empty=t=>`<li class="none"><p class="empty">${t}</p></li>`;
+  const stamp='<svg class="stamp" viewBox="0 0 52 62" aria-hidden="true"><path d="M2 2h48v58H2z" fill="#fff" stroke="#e4d6c0" stroke-width="2" stroke-dasharray="3 3"/><rect x="7" y="7" width="38" height="48" fill="#b8323a"/><path d="M26 14l10 14h-5l7 10h-5l6 9H13l6-9h-5l7-10h-5z" fill="#2f7a55"/><circle cx="26" cy="13" r="2.5" fill="#f6d27a"/></svg>';
+  const myName=me&&me.me?me.me.name:'';
   if(!me){$('#mailIn').innerHTML=empty('Entre para ver seus recadinhos.');$('#mailOut').innerHTML='';return}
   const i=mail?mail.inbox||[]:[],o=mail?mail.sent||[]:[];
-  $('#mailIn').innerHTML=i.length?i.map(x=>`<li><b>${x.from?'De: '+esc(x.from):'Anônimo'}</b>${esc(x.text)}<small>${esc(fmtAt(x.at))}</small></li>`).join(''):empty('Nenhum recadinho por enquanto.');
+  $('#mailIn').innerHTML=i.length?i.map(x=>`<li><div class="letter">${stamp}<div class="salut">Querido(a) ${esc(myName)},</div><p class="body">${esc(x.text)}</p><div class="sign">Com carinho, ${x.from?esc(x.from):'alguém do PG'}</div><small>${esc(fmtAt(x.at))}</small></div></li>`).join(''):empty('Nenhuma cartinha por enquanto.');
   $('#mailOut').innerHTML=o.length?o.map(x=>`<li>${esc(x.text)}<small>Para ${esc(x.to)} · ${x.signed?'assinado':'anônimo'} · ${esc(fmtAt(x.at))}</small></li>`).join(''):empty('Você ainda não mandou nenhum.');
 }
 async function loadPhotos(){
   try{photos=await rpc('pgj_photos');photoSeen=pub.photo_count}catch(_){return}
-  $('#gal').innerHTML=photos.length?photos.map((p,k)=>`<button type="button" data-k="${k}" aria-label="Foto de ${esc(p.by)}"><img src="${/^data:image\/jpeg;base64,/.test(p.thumb)?p.thumb:''}" alt="${esc(p.caption||'Foto de '+p.by)}" loading="lazy"></button>`).join(''):'<p class="empty" style="grid-column:1/-1">Nenhuma foto ainda. Seja a primeira pessoa a postar!</p>';
+  const pins=['#b8323a','#25377f','#e2c48f','#2f7a55','#f3e8d6'],rot=[-3,2,-1.5,3,-2.5,1.5];
+  $('#gal').innerHTML=photos.length?photos.map((p,k)=>`<button class="pol" type="button" data-k="${k}" style="transform:rotate(${rot[k%6]}deg);--pin:${pins[k%5]}" aria-label="Foto de ${esc(p.by)}"><img src="${/^data:image\/jpeg;base64,/.test(p.thumb)?p.thumb:''}" alt="${esc(p.caption||'Foto de '+p.by)}" loading="lazy"><span>${esc(p.caption||p.by)}</span></button>`).join(''):'<p class="empty" style="grid-column:1/-1">Nenhuma foto ainda. Pendure a primeira!</p>';
 }
 function openPhoto(p){
   lbPhoto=p;lbArm=false;const img=$('#lbImg');img.src=p.thumb;img.alt=p.caption||'Foto';
@@ -427,6 +448,8 @@ function renderEvent(){
   $('#evPlace').textContent=e.place||'Local a definir';
   $('#evValue').textContent=val();
   $('#kick').textContent='Natal 2026 · '+MODE[mode()];
+  const cd=$('#countdown');if(e.date){const[y,mo,d]=e.date.split('-').map(Number),now=new Date(),t0=new Date(now.getFullYear(),now.getMonth(),now.getDate()),n=Math.round((new Date(y,mo-1,d)-t0)/864e5);
+    cd.hidden=n<0;if(n===0){cd.firstElementChild.textContent='É';$('#cdN').textContent='hoje';$('#cdL').textContent='!'}else{cd.firstElementChild.textContent=n===1?'Falta':'Faltam';$('#cdN').textContent=n;$('#cdL').textContent=n===1?'dia':'dias'}}else cd.hidden=true;
   $('#admLabel').textContent=e.has_admin===false?'Crie a senha de organizadora (mínimo 6 caracteres)':'Senha de organizadora';
   $('#admBtn').textContent=e.has_admin===false?'Criar senha e entrar':'Entrar';
 }
@@ -449,7 +472,6 @@ function renderMe(){
   $('#loginForm').hidden=!!m;$('#meForm').hidden=!m;
   $('#meTitle').textContent=m?'Meu cadastro':'Entre na brincadeira';
   $('#meBtn').textContent='Salvar';
-  $('#tagFrom').textContent=m?short(m.name||'você'):'você';
   if(m&&!filled){filled=true;$('#fName').value=m.name||'';$('#fBring').value=m.bring||'';$('#fWish').value=m.wish||'';const r=document.querySelector(`input[name=rsvp][value="${m.rsvp in ST?m.rsvp:'sim'}"]`);if(r)r.checked=true}
 }
 function renderPeople(){
@@ -460,7 +482,6 @@ function renderPeople(){
 }
 function renderDraw(){
   const box=$('#drawBox'),t=me&&me.target,md=mode(),prev=box.dataset.h;box.dataset.h='';
-  $('#tagTo').textContent=t&&revealed?short(t.name||'?'):'?';
   if(md==='sem'){box.innerHTML='<p class="empty">Desta vez não vai ter amigo secreto. Bora só confraternizar!</p>';return}
   if(md==='ladrao'){box.innerHTML=`<p class="sub">Vai ser <b>amigo ladrão</b>! Não tem sorteio de nomes.</p><ul class="wish">
   <li>Cada pessoa leva um presente embrulhado, ${esc(val())}, que sirva para qualquer um.</li>
@@ -472,7 +493,7 @@ function renderDraw(){
   if(md==='enquete'){box.innerHTML='<p class="empty">Primeiro a gente decide na enquete se vai ter amigo secreto e de que jeito. Já votou?</p>';return}
   if(!ev().drawn){box.innerHTML='<p class="empty">Vai ser por sorteio! A organizadora sorteia quando todo mundo tiver entrado. Enquanto isso, capriche na sua lista de desejos.</p>';return}
   if(!t){box.innerHTML='<p class="empty">Você não entrou neste sorteio (entrou depois, votou que não quer participar ou marcou “Não vou”). Fale com a organizadora.</p>';return}
-  if(!revealed){box.innerHTML='<p class="sub">O sorteio já foi feito! Confira se ninguém está olhando sua tela.</p><button class="btn" id="revBtn" type="button">Revelar quem eu tirei</button>';$('#revBtn').addEventListener('click',()=>{revealed=true;renderDraw()});return}
+  if(!revealed){box.innerHTML='<div style="text-align:center"><svg class="gift" viewBox="0 0 120 120" aria-hidden="true"><rect x="22" y="52" width="76" height="56" rx="5" fill="#b8323a"/><rect x="54" y="52" width="12" height="56" fill="#e2c48f"/><g class="lid"><rect x="16" y="38" width="88" height="18" rx="4" fill="#c9414a"/><rect x="54" y="38" width="12" height="18" fill="#e2c48f"/><path d="M60 38C46 16 28 24 42 38M60 38C74 16 92 24 78 38" stroke="#e2c48f" stroke-width="6" fill="none"/></g></svg><p class="sub" style="margin:8px 0 0">O sorteio já foi feito! Confira se ninguém está olhando sua tela.</p><button class="btn alt" id="revBtn" type="button">Abrir o presente</button></div>';$('#revBtn').addEventListener('click',()=>{revealed=true;renderDraw()});return}
   const w=String(t.wish||'').split('\n').map(s=>s.trim()).filter(Boolean);
   const s=me.sent||[];
   const html=`<div class="reveal"><div>Você tirou</div><div class="who">${esc(t.name)}</div><div>Presente ${esc(val())}</div></div>
@@ -489,7 +510,7 @@ function renderDraw(){
 }
 function renderInbox(){
   const l=me?me.inbox||[]:[];
-  $('#inbox').innerHTML=!me?'<li style="border:0;padding:0;background:none"><p class="empty">Entre para ver seus recados.</p></li>':l.length?l.map(x=>`<li>${esc(x.text)}<small>Seu amigo secreto · ${esc(fmtAt(x.at))}</small></li>`).join(''):'<li style="border:0;padding:0;background:none"><p class="empty">Nenhum recado por enquanto.</p></li>';
+  $('#inbox').innerHTML=!me?'<li class="none"><p class="empty">Entre para ver seus recados.</p></li>':l.length?l.map(x=>`<li>${esc(x.text)}<small>Seu amigo secreto · ${esc(fmtAt(x.at))}</small></li>`).join(''):'<li class="none"><p class="empty">Nenhum recado por enquanto.</p></li>';
 }
 function renderAdmin(){
   document.body.classList.toggle('owner',!!admData);
