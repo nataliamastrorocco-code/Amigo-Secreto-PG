@@ -226,10 +226,11 @@ h3{font-size:18px;margin:22px 0 6px;font-family:Fredoka,sans-serif;font-weight:6
 </section>
 
 <section class="card" id="lista" data-tab="inicio">
-  <div class="hd"><svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="26" fill="#25377f"/><circle cx="18" cy="22" r="6" fill="#f6ecda"/><circle cx="34" cy="22" r="6" fill="#e2c48f"/><path d="M8 38c1-6 5-9 10-9s9 3 10 9zM24 38c1-6 5-9 10-9s9 3 10 9z" fill="#f6ecda"/><path d="M28 38c1-5 3-8 6-9 5 0 9 3 10 9z" fill="#e2c48f"/></svg><h2>Quem vai e o que leva</h2></div>
+  <div class="hd"><svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="26" fill="#25377f"/><circle cx="18" cy="22" r="6" fill="#f6ecda"/><circle cx="34" cy="22" r="6" fill="#e2c48f"/><path d="M8 38c1-6 5-9 10-9s9 3 10 9zM24 38c1-6 5-9 10-9s9 3 10 9z" fill="#f6ecda"/><path d="M28 38c1-5 3-8 6-9 5 0 9 3 10 9z" fill="#e2c48f"/></svg><h2>Quem vai</h2></div>
   <div class="counts" id="counts" hidden></div>
-  <p class="sub" style="margin-top:-4px">Quem confirmou presença e o acompanhamento que cada um escolheu.</p>
   <div id="people"></div>
+  <h3>O que o pessoal vai levar</h3>
+  <div id="bringWho"></div>
 </section>
 
 <section class="card" id="cadastro" data-tab="eu">
@@ -360,7 +361,7 @@ h3{font-size:18px;margin:22px 0 6px;font-family:Fredoka,sans-serif;font-weight:6
 </div>
 
 <style>
-.counts{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 14px}
+.counts{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 14px}.counts[hidden]{display:none}
 .counts div{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:10px 16px}
 .counts b{font-family:Fredoka,sans-serif;font-size:30px;display:block;line-height:1}
 .people{list-style:none;padding:0;margin:0}
@@ -368,6 +369,7 @@ h3{font-size:18px;margin:22px 0 6px;font-family:Fredoka,sans-serif;font-weight:6
 .grp h4 i{font-style:normal;font-size:12px;font-weight:800;border-radius:99px;padding:2px 9px}
 .who-r{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:10px 0;border-top:1px solid var(--line)}
 .who-r .nm{font-weight:800;flex:1 1 140px;overflow-wrap:anywhere}
+.names{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}.names span{background:var(--bg);border:1px solid var(--line);border-radius:99px;padding:5px 12px;font-weight:700;font-size:15px}
 .tag2{display:inline-block;background:var(--paper);color:#1b2347;border-radius:99px;padding:3px 11px;font-size:14px;font-weight:700}
 .tag2.no{background:transparent;color:var(--mute);border:1px dashed var(--line);font-weight:600}
 .people li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:12px 0;border-top:1px solid var(--line)}
@@ -684,10 +686,10 @@ function renderPeople(){
     return`<li><span class="lb2">${esc(i.label)}<small>Ainda sem ninguém</small></span><button class="btn alt" type="button" data-take="${esc(i.id)}">Eu levo</button></li>`}).join(''):'<li class="none" style="border:0;padding:0"><p class="empty" style="flex:1">A lista ainda não foi montada.</p></li>';
   const nt=ev().items_note||'';$('#itemsNote').hidden=!nt;$('#itemsNote').textContent=nt;
   const myName=me&&me.me?me.me.name:null;
-  const row=p=>{const l=(pub.items||[]).filter(i=>i.taker===p.id).map(i=>i.label);if(p.bring)l.push(p.bring);
-    return`<div class="who-r"><span class="nm">${esc(p.name)}${p.name===myName?' (você)':''}</span>${l.length?l.map(x=>`<span class="tag2">${esc(x)}</span>`).join(''):(p.rsvp==='nao'?'':'<span class="tag2 no">Ainda não escolheu o que levar</span>')}</div>`};
   const G=[['sim','Confirmados'],['talvez','Talvez'],['nao','Não vão']];
-  $('#people').innerHTML=ps.length?G.map(([k,t])=>{const g=ps.filter(p=>(p.rsvp in ST?p.rsvp:'sim')===k);return g.length?`<div class="grp"><h4>${t} <i class="pill ${k}">${g.length}</i></h4>${g.map(row).join('')}</div>`:''}).join(''):'<p class="empty">Ninguém entrou ainda. Mande o link no grupo!</p>';
+  $('#people').innerHTML=ps.length?G.map(([k,t])=>{const g=ps.filter(p=>(p.rsvp in ST?p.rsvp:'sim')===k);return g.length?`<div class="grp"><h4>${t} <i class="pill ${k}">${g.length}</i></h4><div class="names">${g.map(p=>`<span>${esc(p.name)}${p.name===myName?' (você)':''}</span>`).join('')}</div></div>`:''}).join(''):'<p class="empty">Ninguém entrou ainda. Mande o link no grupo!</p>';
+  const bw=ps.map(p=>{const l=(pub.items||[]).filter(i=>i.taker===p.id).map(i=>i.label);if(p.bring)l.push(p.bring);return{p,l}}).filter(x=>x.l.length&&x.p.rsvp!=='nao');
+  $('#bringWho').innerHTML=bw.length?bw.map(({p,l})=>`<div class="who-r"><span class="nm">${esc(p.name)}</span>${l.map(x=>`<span class="tag2">${esc(x)}</span>`).join('')}</div>`).join(''):'<p class="hint">Ninguém escolheu ainda.</p>';
 }
 function renderDraw(){
   const box=$('#drawBox'),t=me&&me.target,md=mode(),prev=box.dataset.h;box.dataset.h='';
