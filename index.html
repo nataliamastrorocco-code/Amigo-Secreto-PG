@@ -447,7 +447,13 @@ h3{font-size:18px;margin:22px 0 6px;font-family:Fredoka,sans-serif;font-weight:6
     <p class="msg" id="sugMsg" aria-live="polite"></p>
   </form>
   <div id="otherBox" hidden><ul class="bring" id="bringList"></ul></div>
-  <p class="paybox wait" id="payBox" hidden></p>
+  <div class="paybox wait" id="payBox" hidden>
+    <p id="payTxt" style="margin:0"></p>
+    <label class="btn" for="rcFile" id="rcBtn" tabindex="0" style="margin-top:10px">Anexar comprovante do Pix</label>
+    <input type="file" id="rcFile" accept="image/*" hidden>
+    <p class="hint" style="margin:6px 0 0;color:inherit;opacity:.8">Pode ser o print da tela do banco. Só você e a organizadora veem.</p>
+    <p class="msg" id="rcMsg" aria-live="polite"></p>
+  </div>
 </section>
 
 <section class="card" id="chegar" data-tab="inicio">
@@ -635,7 +641,9 @@ function renderEvent(){
   $('#evPlace').textContent=e.place||'Local a definir';
   $('#evValue').textContent=val();
   $('#bbqValue').textContent=e.bbq_value||'A definir';$('#bbqBuyer').textContent=e.bbq_buyer||'A definir';$('#bbqPix').textContent=e.bbq_pix||'A definir';$('#pixCopy').hidden=!e.bbq_pix;
-  const pb=$('#payBox'),mm=me&&me.me;pb.hidden=!mm;if(mm){pb.className='paybox '+(mm.paid?'ok':'wait');pb.textContent=mm.paid?'Seu pagamento do churrasco está confirmado. Valeu!':'Seu pagamento do churrasco ainda não foi confirmado. Depois de fazer o Pix, avise a organizadora.'}
+  const pb=$('#payBox'),mm=me&&me.me;pb.hidden=!mm;if(mm){pb.className='paybox '+(mm.paid?'ok':'wait');
+    $('#payTxt').textContent=mm.paid?'Seu pagamento do churrasco está confirmado. Valeu!':mm.receipt_at?`Comprovante enviado em ${fmtAt(mm.receipt_at)}. Agora é só esperar a organizadora confirmar.`:'Já fez o Pix? Anexe o comprovante aqui.';
+    $('#rcBtn').hidden=!!mm.paid;$('#rcBtn').textContent=mm.receipt_at?'Trocar comprovante':'Anexar comprovante do Pix';pb.querySelector('.hint').hidden=!!mm.paid}
   $('#evPlace2').textContent=e.place||'Local a definir';$('#evAddr').textContent=e.address||'';
   const q=encodeURIComponent(e.address||e.place||'');
   $('#wazeBtn').href=q?'https://waze.com/ul?q='+q+'&navigate=yes':'#';$('#mapsBtn').href=q?'https://www.google.com/maps/search/?api=1&query='+q:'#';
@@ -738,7 +746,7 @@ function renderAdmin(){
   const vt=p=>p.vote_join==='sim'?'Quer participar · '+(p.vote_mode==='ladrao'?'prefere amigo ladrão':'prefere sorteio'):p.vote_join==='nao'?'Não quer participar':'Ainda não votou';
   const nv=ps.filter(p=>!p.vote_join);
   $('#admSum').innerHTML=ps.length?`<div><b>${ps.length}</b>cadastrados</div><div><b>${ps.filter(p=>p.vote_join==='sim').length}</b>querem</div><div><b>${ps.filter(p=>p.vote_join==='nao').length}</b>não querem</div><div><b>${nv.length}</b>sem voto</div><div><b>${ps.filter(p=>p.paid).length}</b>pagaram</div>`:'';
-  $('#admPeople').innerHTML=ps.length?ps.map(p=>`<li><span class="nm">${esc(p.name)}</span><span class="pill ${p.rsvp in ST?p.rsvp:'sim'}">${ST[p.rsvp]||'Vou'}</span><span class="br">${esc(vt(p))}${p.bring?' · Leva: '+esc(p.bring):' · Ainda não disse o que leva'}</span><span class="acts"><button class="btn ${p.paid?'':'ghost'}" type="button" data-paid="${esc(p.id)}" data-v="${p.paid?'0':'1'}" style="${p.paid?'background:var(--holly)':''}">${p.paid?'Pago ✓':'Marcar como pago'}</button><button class="btn ghost" type="button" data-pin="${esc(p.id)}">Trocar senha</button><button class="btn ghost" type="button" data-rm="${esc(p.id)}">${armed==='rm'+p.id?'Confirmar remoção':'Remover'}</button></span></li>`).join(''):'<li style="display:block"><p class="empty">Ninguém entrou ainda.</p></li>';
+  $('#admPeople').innerHTML=ps.length?ps.map(p=>`<li><span class="nm">${esc(p.name)}</span><span class="pill ${p.rsvp in ST?p.rsvp:'sim'}">${ST[p.rsvp]||'Vou'}</span><span class="br">${esc(vt(p))}${p.paid?' · Pagou ✓':p.receipt_at?' · Mandou comprovante':''}</span><span class="acts"><button class="btn ${p.paid?'':'ghost'}" type="button" data-paid="${esc(p.id)}" data-v="${p.paid?'0':'1'}" style="${p.paid?'background:var(--holly)':''}">${p.paid?'Pago ✓':'Marcar como pago'}</button>${p.receipt_at&&!p.paid?`<button class="btn ghost" type="button" data-rc="${esc(p.id)}">Ver comprovante</button>`:''}<button class="btn ghost" type="button" data-pin="${esc(p.id)}">Trocar senha</button><button class="btn ghost" type="button" data-rm="${esc(p.id)}">${armed==='rm'+p.id?'Confirmar remoção':'Remover'}</button></span></li>`).join(''):'<li style="display:block"><p class="empty">Ninguém entrou ainda.</p></li>';
 }
 function arm(k){armed=k;renderAdmin();setTimeout(()=>{if(armed===k){armed=false;renderAdmin()}},5000)}
 
@@ -788,6 +796,7 @@ $('#drawBtn').addEventListener('click',()=>{
 });
 $('#admPeople').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.rc){act(b,async()=>{const r=await rpc('pgj_admin',{p_pass:adm,p_action:'receipt',p_data:{id:b.dataset.rc}});if(r.ok&&/^data:image\/jpeg;base64,/.test(r.img||'')){lbPhoto=null;$('#lbImg').src=r.img;$('#lbImg').alt='Comprovante';$('#lbCap').textContent='Comprovante de '+((admData.people.find(p=>p.id===b.dataset.rc)||{}).name||'');$('#lbDel').hidden=true;$('#lb').hidden=false;$('#lbClose').focus()}});return}
   if(b.dataset.paid){const id=b.dataset.paid,v=b.dataset.v==='1';act(b,async()=>{const r=await rpc('pgj_admin',{p_pass:adm,p_action:'paid',p_data:{id,paid:v}});if(!r.ok)say('#admMsg',r.err,true);refresh()});return}
   if(b.dataset.rm){const id=b.dataset.rm;if(armed!=='rm'+id){arm('rm'+id);return}armed=false;act(b,async()=>{const r=await rpc('pgj_admin',{p_pass:adm,p_action:'remove',p_data:{id}});say('#admMsg',r.ok?'Pessoa removida.':r.err,!r.ok);refresh()})}
   if(b.dataset.pin){const id=b.dataset.pin,pin=String(Math.floor(1000+Math.random()*9000));act(b,async()=>{const r=await rpc('pgj_admin',{p_pass:adm,p_action:'resetpin',p_data:{id,pin}});const nm=(admData.people.find(p=>p.id===id)||{}).name||'a pessoa';say('#admMsg',r.ok?`Nova senha de ${nm}: ${pin}. Passe para ela em particular.`:r.err,!r.ok)})}
@@ -841,6 +850,10 @@ $('#itemList').addEventListener('click',e=>{const b=e.target.closest('button');i
 $('#itemsSave').addEventListener('click',()=>act($('#itemsSave'),async()=>{const items=$('#aItems').value.split('\n').map(s=>s.trim()).filter(Boolean);
   const r=await rpc('pgj_admin',{p_pass:adm,p_action:'items',p_data:{items}});say('#itemsMsg',r.ok?'Lista salva!':r.err,!r.ok);refresh()}));
 $('#admItems').addEventListener('click',e=>{const b=e.target.closest('button[data-free]');if(!b)return;act(b,async()=>{await rpc('pgj_admin',{p_pass:adm,p_action:'item_free',p_data:{id:b.dataset.free}});refresh()})});
+$('#rcBtn').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('#rcFile').click()}});
+$('#rcFile').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f||!me)return;say('#rcMsg','Enviando…');
+  try{const img=await loadImg(f);const d=toJpeg(img,1600,.85,880000);const r=await rpc('pgj_receipt',{p_id:sess.id,p_pin:sess.pin,p_img:d});say('#rcMsg',r.ok?'Comprovante enviado!':r.err,!r.ok);if(r.ok)refresh()}
+  catch(_){say('#rcMsg','Não consegui abrir essa imagem. Tente um print da tela.',true)}});
 render();refresh();
 setInterval(()=>{if(!document.hidden)refresh()},20000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()});
